@@ -15,7 +15,7 @@ export default function SocialFeed() {
 
     const interval = setInterval(() => {
       setCurrentIndex(prev => (prev + 1) % SOCIAL_POSTS.length);
-    }, 4000);
+    }, 6000);
 
     return () => clearInterval(interval);
   }, [isAutoPlaying]);
@@ -160,15 +160,23 @@ export default function SocialFeed() {
 
           {/* Auto-play status */}
           <div className="text-center mt-4">
-            <p className="text-muted-foreground text-xs">
-              {isAutoPlaying ? 'Auto-switching every 4 seconds' : 'Auto-play paused - use button below to resume'}
-            </p>
-            <button 
-              onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-              className="text-xs text-primary hover:text-primary/80 transition-colors mt-1"
-            >
-              {isAutoPlaying ? 'Pause' : 'Resume'} auto-play
-            </button>
+            <div className="flex items-center justify-center space-x-2">
+              <button 
+                onClick={() => setIsAutoPlaying(!isAutoPlaying)}
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+                title={isAutoPlaying ? 'Pause auto-play' : 'Resume auto-play'}
+                data-testid="autoplay-toggle"
+              >
+                {isAutoPlaying ? (
+                  <div className="w-2 h-2 bg-primary rounded-sm" />
+                ) : (
+                  <div className="w-0 h-0 border-l-[4px] border-l-primary border-t-[3px] border-t-transparent border-b-[3px] border-b-transparent ml-0.5" />
+                )}
+              </button>
+              <p className="text-muted-foreground text-xs">
+                {isAutoPlaying ? 'Auto-switching every 6 seconds' : 'Auto-play paused'}
+              </p>
+            </div>
           </div>
         </div>
       </div>

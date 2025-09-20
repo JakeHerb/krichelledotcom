@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Heart, Sparkles } from "lucide-react";
 
 interface GiftWrapProps {
   onUnwrap?: () => void;
@@ -17,7 +18,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
       setTimeout(() => {
         setIsComplete(true);
         onUnwrap?.();
-      }, 1200);
+      }, 2000);
     }
   };
 
@@ -25,283 +26,319 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
     <AnimatePresence>
       {!isComplete && (
         <motion.div
-          className="fixed inset-0 z-50 cursor-pointer"
+          className="fixed inset-0 z-50 cursor-pointer overflow-hidden"
           onClick={handleUnwrap}
           data-testid="gift-wrap"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
+          exit={{ opacity: 0, scale: 1.1 }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
         >
-          {/* Gift wrapping paper background */}
-          <motion.div
+          {/* Romantic gradient background */}
+          <div 
             className="absolute inset-0"
             style={{
               background: `
-                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4) 1px, transparent 1px),
-                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.2) 1.5px, transparent 1.5px),
-                linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.05) 75%),
-                linear-gradient(135deg, #b91c1c, #dc2626, #ef4444, #dc2626, #b91c1c)
-              `,
-              backgroundSize: '40px 40px, 25px 25px, 60px 60px, 100% 100%',
-              backgroundPosition: '0 0, 20px 30px, 0 0, 0 0',
-              filter: 'brightness(1.1) contrast(1.05)',
-              boxShadow: 'inset 0 0 100px rgba(255,255,255,0.1)'
-            }}
-            animate={isUnwrapping ? { scale: 1.1, opacity: 0.8 } : {}}
-            transition={{ duration: 0.6 }}
-          />
-
-          {/* Vertical ribbon */}
-          <motion.div
-            className="absolute top-0 left-1/2 w-20 h-full shadow-2xl transform -translate-x-1/2"
-            style={{
-              background: `
-                linear-gradient(to right, 
-                  #16a34a, 
-                  #22c55e, 
-                  #4ade80, 
-                  #22c55e, 
-                  #16a34a
-                ),
-                linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%)
-              `,
-              filter: 'drop-shadow(0 0 25px rgba(34, 197, 94, 0.4)) brightness(1.2)',
-              boxShadow: 'inset 0 0 20px rgba(255,255,255,0.2)'
-            }}
-            animate={isUnwrapping ? { 
-              x: '-100vw',
-              rotate: -15,
-              scale: 0.8
-            } : {}}
-            transition={{ 
-              duration: 0.8, 
-              ease: "easeInOut",
-              delay: 0.2
+                radial-gradient(circle at 20% 80%, rgba(255, 192, 203, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 182, 193, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 218, 185, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, 
+                  rgba(255, 240, 245, 1) 0%, 
+                  rgba(255, 228, 225, 0.9) 30%,
+                  rgba(255, 218, 185, 0.8) 60%,
+                  rgba(255, 192, 203, 0.7) 100%
+                )
+              `
             }}
           />
 
-          {/* Horizontal ribbon */}
-          <motion.div
-            className="absolute top-1/2 left-0 w-full h-20 shadow-2xl transform -translate-y-1/2"
-            style={{
-              background: `
-                linear-gradient(to bottom, 
-                  #16a34a, 
-                  #22c55e, 
-                  #4ade80, 
-                  #22c55e, 
-                  #16a34a
-                ),
-                linear-gradient(0deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%)
-              `,
-              filter: 'drop-shadow(0 0 25px rgba(34, 197, 94, 0.4)) brightness(1.2)',
-              boxShadow: 'inset 0 0 20px rgba(255,255,255,0.2)'
-            }}
-            animate={isUnwrapping ? { 
-              y: '100vh',
-              rotate: 15,
-              scale: 0.8
-            } : {}}
-            transition={{ 
-              duration: 0.8, 
-              ease: "easeInOut",
-              delay: 0.3
-            }}
-          />
-
-          {/* Bow */}
-          <motion.div
-            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-            animate={isUnwrapping ? { 
-              scale: 0,
-              rotate: 360,
-              opacity: 0
-            } : {
-              rotate: [-1, 1, -1]
-            }}
-            transition={isUnwrapping ? { 
-              duration: 0.6,
-              delay: 0.1
-            } : {
-              repeat: Infinity,
-              duration: 4,
-              ease: "easeInOut"
-            }}
-          >
-            <div className="relative">
-              {/* Bow center knot */}
-              <div 
-                className="w-6 h-12 rounded-full shadow-xl relative z-10"
-                style={{
-                  background: `
-                    linear-gradient(180deg, #16a34a, #22c55e, #16a34a),
-                    radial-gradient(ellipse at center, rgba(255,255,255,0.3), transparent 70%)
-                  `,
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.4), inset 0 -1px 2px rgba(0,0,0,0.1)'
-                }}
-              />
-              
-              {/* Left bow loop */}
-              <div 
-                className="absolute -left-6 -top-2 w-16 h-16"
-                style={{
-                  background: `
-                    linear-gradient(135deg, #16a34a, #22c55e, #4ade80, #22c55e, #15803d),
-                    radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.4), transparent 60%)
-                  `,
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  borderRadius: '50% 50% 50% 50% / 80% 80% 20% 20%',
-                  transform: 'rotate(-20deg) scale(0.8, 1.2)',
-                  boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.1)'
-                }}
-              />
-              
-              {/* Right bow loop */}
-              <div 
-                className="absolute -right-6 -top-2 w-16 h-16"
-                style={{
-                  background: `
-                    linear-gradient(45deg, #16a34a, #22c55e, #4ade80, #22c55e, #15803d),
-                    radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.4), transparent 60%)
-                  `,
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  borderRadius: '50% 50% 50% 50% / 80% 80% 20% 20%',
-                  transform: 'rotate(20deg) scale(0.8, 1.2)',
-                  boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.1)'
-                }}
-              />
-              
-              {/* Left tail */}
-              <div 
-                className="absolute -bottom-8 -left-3 w-4 h-10"
-                style={{
-                  background: `
-                    linear-gradient(160deg, #16a34a, #22c55e, #15803d),
-                    linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)
-                  `,
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  transform: 'rotate(-15deg)',
-                  borderRadius: '20% 20% 40% 60%',
-                  clipPath: 'polygon(0 0, 100% 0, 80% 100%, 20% 100%)',
-                  boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.2)'
-                }}
-              />
-              
-              {/* Right tail */}
-              <div 
-                className="absolute -bottom-8 -right-3 w-4 h-10"
-                style={{
-                  background: `
-                    linear-gradient(20deg, #16a34a, #22c55e, #15803d),
-                    linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)
-                  `,
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  transform: 'rotate(15deg)',
-                  borderRadius: '20% 20% 60% 40%',
-                  clipPath: 'polygon(0 0, 100% 0, 80% 100%, 20% 100%)',
-                  boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.2)'
-                }}
-              />
-            </div>
-          </motion.div>
-
-          {/* Gift tag */}
-          <motion.div
-            className="absolute top-1/3 right-1/4 bg-card border border-card-border rounded-lg p-4 shadow-xl transform rotate-12"
-            animate={isUnwrapping ? { 
-              scale: 0,
-              rotate: 45,
-              opacity: 0
-            } : {
-              y: [0, -5, 0]
-            }}
-            transition={isUnwrapping ? { 
-              duration: 0.5,
-              delay: 0.4
-            } : {
-              repeat: Infinity,
-              duration: 2,
-              ease: "easeInOut"
-            }}
-          >
-            <div className="text-center space-y-2">
-              <p className="font-serif text-lg text-card-foreground font-medium">To:</p>
-              <p className="font-serif text-xl text-primary font-bold">Krichelle Lately</p>
-            </div>
-          </motion.div>
-
-          {/* Click instruction */}
-          {!isUnwrapping && (
+          {/* Floating hearts */}
+          {[...Array(12)].map((_, i) => (
             <motion.div
-              className="absolute bottom-16 left-1/2 transform -translate-x-1/2 text-center"
-              animate={{ opacity: [0.7, 1, 0.7] }}
-              transition={{ repeat: Infinity, duration: 2 }}
+              key={i}
+              className="absolute text-primary/20"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                y: [0, -20, 0],
+                rotate: [0, 360],
+                scale: [0.8, 1.2, 0.8],
+              }}
+              transition={{
+                duration: 3 + Math.random() * 2,
+                repeat: Infinity,
+                delay: Math.random() * 2,
+                ease: "easeInOut",
+              }}
             >
-              <div 
-                className="bg-background/90 backdrop-blur-sm px-6 py-3 rounded-full border border-primary/20 shadow-lg"
-                style={{
-                  backdropFilter: 'blur(8px)',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
+              <Heart className="w-4 h-4 fill-current" />
+            </motion.div>
+          ))}
+
+          {/* Sparkles */}
+          {[...Array(20)].map((_, i) => (
+            <motion.div
+              key={`sparkle-${i}`}
+              className="absolute text-accent/40"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                opacity: [0, 1, 0],
+                scale: [0, 1, 0],
+                rotate: [0, 180],
+              }}
+              transition={{
+                duration: 2 + Math.random(),
+                repeat: Infinity,
+                delay: Math.random() * 3,
+                ease: "easeInOut",
+              }}
+            >
+              <Sparkles className="w-3 h-3" />
+            </motion.div>
+          ))}
+
+          {/* Main content container */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <motion.div
+              className="text-center space-y-8"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+            >
+              {/* Elegant gift box */}
+              <motion.div
+                className="relative mx-auto"
+                animate={isUnwrapping ? {
+                  scale: [1, 1.1, 0],
+                  rotate: [0, 5, -5, 360],
+                } : {
+                  y: [-5, 5, -5],
+                }}
+                transition={isUnwrapping ? {
+                  duration: 1.5,
+                  ease: "easeInOut",
+                } : {
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
                 }}
               >
-                <p className="text-foreground text-lg font-medium">
-                  Tap anywhere to unwrap
-                </p>
-              </div>
-            </motion.div>
-          )}
+                {/* Gift box base */}
+                <div 
+                  className="w-32 h-20 rounded-lg shadow-2xl relative overflow-hidden"
+                  style={{
+                    background: `
+                      linear-gradient(45deg, 
+                        hsl(var(--primary)) 0%, 
+                        hsl(var(--primary)/0.8) 100%
+                      )
+                    `,
+                  }}
+                >
+                  {/* Box shine effect */}
+                  <div 
+                    className="absolute inset-0 opacity-30"
+                    style={{
+                      background: `
+                        linear-gradient(135deg, 
+                          transparent 30%, 
+                          rgba(255,255,255,0.8) 50%, 
+                          transparent 70%
+                        )
+                      `
+                    }}
+                  />
+                  
+                  {/* Box pattern */}
+                  <div 
+                    className="absolute inset-0 opacity-20"
+                    style={{
+                      backgroundImage: `
+                        repeating-linear-gradient(45deg, 
+                          transparent, 
+                          transparent 4px, 
+                          rgba(255,255,255,0.2) 4px, 
+                          rgba(255,255,255,0.2) 8px
+                        )
+                      `
+                    }}
+                  />
+                </div>
 
-          {/* Paper tear effects */}
-          {isUnwrapping && (
-            <>
-              {/* Left paper */}
+                {/* Elegant ribbon */}
+                <div 
+                  className="absolute inset-x-0 top-1/2 h-6 transform -translate-y-1/2 shadow-lg"
+                  style={{
+                    background: `
+                      linear-gradient(to bottom, 
+                        hsl(var(--accent-foreground)) 0%, 
+                        hsl(var(--accent-foreground)/0.8) 100%
+                      )
+                    `,
+                  }}
+                />
+
+                {/* Beautiful bow */}
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <div className="relative">
+                    {/* Bow left loop */}
+                    <div 
+                      className="absolute -left-4 w-6 h-8 rounded-full shadow-lg transform -rotate-12"
+                      style={{
+                        background: `
+                          radial-gradient(ellipse at center, 
+                            hsl(var(--accent)) 0%, 
+                            hsl(var(--accent)/0.7) 100%
+                          )
+                        `,
+                        clipPath: 'ellipse(80% 100% at 50% 50%)',
+                      }}
+                    />
+                    
+                    {/* Bow right loop */}
+                    <div 
+                      className="absolute -right-4 w-6 h-8 rounded-full shadow-lg transform rotate-12"
+                      style={{
+                        background: `
+                          radial-gradient(ellipse at center, 
+                            hsl(var(--accent)) 0%, 
+                            hsl(var(--accent)/0.7) 100%
+                          )
+                        `,
+                        clipPath: 'ellipse(80% 100% at 50% 50%)',
+                      }}
+                    />
+                    
+                    {/* Bow center knot */}
+                    <div 
+                      className="w-3 h-4 rounded shadow-md relative z-10"
+                      style={{
+                        background: `
+                          linear-gradient(to bottom, 
+                            hsl(var(--accent-foreground)) 0%, 
+                            hsl(var(--accent-foreground)/0.8) 100%
+                          )
+                        `,
+                      }}
+                    />
+                    
+                    {/* Bow tails */}
+                    <div className="absolute top-4 -left-1 w-2 h-6 bg-accent/70 rounded-b transform rotate-15 shadow-sm" />
+                    <div className="absolute top-4 -right-1 w-2 h-6 bg-accent/70 rounded-b transform -rotate-15 shadow-sm" />
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Title */}
               <motion.div
-                className="absolute inset-0 w-1/2"
-                style={{
-                  background: `
-                    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4) 1px, transparent 1px),
-                    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.2) 1.5px, transparent 1.5px),
-                    linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.05) 75%),
-                    linear-gradient(135deg, #b91c1c, #dc2626, #ef4444, #dc2626, #b91c1c)
-                  `,
-                  backgroundSize: '40px 40px, 25px 25px, 60px 60px, 100% 100%',
-                  backgroundPosition: '0 0, 20px 30px, 0 0, 0 0',
-                  clipPath: 'polygon(0 0, 100% 0, 95% 20%, 100% 40%, 90% 60%, 100% 80%, 95% 100%, 0 100%)',
-                  filter: 'brightness(1.1) contrast(1.05)'
-                }}
-                animate={{
-                  x: '-100%',
-                  rotate: -5,
-                  scale: 0.9
-                }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-              />
-              
-              {/* Right paper */}
+                className="space-y-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 1 }}
+              >
+                <motion.h1 
+                  className="text-4xl md:text-6xl font-serif font-bold text-foreground leading-tight"
+                  animate={!isUnwrapping ? {
+                    textShadow: [
+                      '0 0 0px rgba(0,0,0,0)',
+                      '0 0 10px rgba(255,192,203,0.3)',
+                      '0 0 0px rgba(0,0,0,0)',
+                    ]
+                  } : {}}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  Krichelle Lately
+                </motion.h1>
+                
+                <motion.p 
+                  className="text-xl md:text-2xl text-muted-foreground font-light tracking-wide"
+                  animate={{
+                    opacity: [0.7, 1, 0.7],
+                  }}
+                  transition={{
+                    duration: 2.5,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  A Love Letter • 12 Years Strong
+                </motion.p>
+              </motion.div>
+
+              {/* Click to reveal */}
               <motion.div
-                className="absolute inset-0 left-1/2 w-1/2"
-                style={{
-                  background: `
-                    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4) 1px, transparent 1px),
-                    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.2) 1.5px, transparent 1.5px),
-                    linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.05) 75%),
-                    linear-gradient(135deg, #b91c1c, #dc2626, #ef4444, #dc2626, #b91c1c)
-                  `,
-                  backgroundSize: '40px 40px, 25px 25px, 60px 60px, 100% 100%',
-                  backgroundPosition: '0 0, 20px 30px, 0 0, 0 0',
-                  clipPath: 'polygon(5% 0, 100% 0, 100% 100%, 0 100%, 5% 80%, 0 60%, 10% 40%, 0 20%)',
-                  filter: 'brightness(1.1) contrast(1.05)'
-                }}
-                animate={{
-                  x: '100%',
-                  rotate: 5,
-                  scale: 0.9
-                }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-              />
-            </>
-          )}
+                className="space-y-2"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 1.5 }}
+              >
+                <motion.div
+                  className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-primary/10 border border-primary/20"
+                  animate={{
+                    scale: [1, 1.05, 1],
+                    borderColor: [
+                      'hsl(var(--primary)/0.2)',
+                      'hsl(var(--primary)/0.4)',
+                      'hsl(var(--primary)/0.2)',
+                    ]
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <Heart className="w-5 h-5 text-primary fill-current" />
+                  <span className="text-primary font-medium">Click anywhere to unwrap</span>
+                  <Heart className="w-5 h-5 text-primary fill-current" />
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Unwrap animation overlay */}
+          <AnimatePresence>
+            {isUnwrapping && (
+              <motion.div
+                className="absolute inset-0 pointer-events-none"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                {/* Confetti burst */}
+                {[...Array(50)].map((_, i) => (
+                  <motion.div
+                    key={`confetti-${i}`}
+                    className="absolute w-2 h-2 rounded"
+                    style={{
+                      left: '50%',
+                      top: '50%',
+                      backgroundColor: ['hsl(var(--primary))', 'hsl(var(--accent))', 'hsl(var(--secondary))'][i % 3],
+                    }}
+                    animate={{
+                      x: (Math.random() - 0.5) * 800,
+                      y: (Math.random() - 0.5) * 800,
+                      rotate: Math.random() * 720,
+                      opacity: [1, 1, 0],
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      ease: "easeOut",
+                      delay: Math.random() * 0.5,
+                    }}
+                  />
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>

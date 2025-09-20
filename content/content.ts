@@ -33,16 +33,16 @@ export const ARTICLES = [
 ];
 
 export const SOCIAL_POSTS: { handle: string; text: string; ts: string; name: string; verified?: boolean }[] = [
-  { handle: "@musicmom47", name: "Sarah Chen", text: "Just witnessed someone transition from Ice Nine Kills to Frozen seamlessly at the grocery store. Krichelle Lately is a legend.", ts: "2m" },
-  { handle: "@dadlife_chronicles", name: "Marcus Johnson", text: "Saw this mom at the park turn a toddler meltdown into a nature exploration game. Krichelle Lately's patience is unreal.", ts: "5m" },
-  { handle: "@spotify", name: "Spotify", text: "Krichelle Lately's playlist curation skills have officially broken our recommendation algorithm. In the best way possible.", ts: "12m", verified: true },
-  { handle: "@metalhead_sarah", name: "Sarah M.", text: "Krichelle Lately headbanging to Dayseeker while making lunch is exactly the energy I need today.", ts: "18m" },
-  { handle: "@random_observer", name: "Jake Williams", text: "This woman at Target just negotiated with a 2-year-old like a UN diplomat. Apparently her name is Krichelle Lately. Impressive.", ts: "24m" },
-  { handle: "@coffee_enthusiast", name: "Emma Rodriguez", text: "Barista here - Krichelle Lately ordered while doing napkin origami with her kid. Customer service goals.", ts: "31m" },
-  { handle: "@aurora_fan_23", name: "Alex Thompson", text: "Someone recommended the perfect Aurora track for my mood today. Thank you Krichelle Lately, you have excellent taste.", ts: "37m" },
-  { handle: "@parenting_wins", name: "Daily Parent", text: "Krichelle Lately turning broccoli into 'dinosaur trees' is the kind of creative parenting we all aspire to.", ts: "42m" },
-  { handle: "@music_discovery", name: "Tyler Brooks", text: "Krichelle Lately's music recommendations are absolutely flawless. Following her playlists changed my whole vibe.", ts: "48m" },
-  { handle: "@target_shopper", name: "Lisa Kim", text: "Just saw the most graceful toddler negotiation I've ever witnessed. Krichelle Lately is basically a superhero.", ts: "54m" },
+  { handle: "@musicmom47", name: "Sarah Chen", text: "Just witnessed someone transition from Ice Nine Kills to Frozen seamlessly at the grocery store. @krichelle is a legend.", ts: "2m" },
+  { handle: "@dadlife_chronicles", name: "Marcus Johnson", text: "Saw this mom at the park turn a toddler meltdown into a nature exploration game. @krichelle's patience is unreal.", ts: "5m" },
+  { handle: "@spotify", name: "Spotify", text: "@krichelle's playlist curation skills have officially broken our recommendation algorithm. In the best way possible.", ts: "12m", verified: true },
+  { handle: "@metalhead_sarah", name: "Sarah M.", text: "@krichelle headbanging to Dayseeker while making lunch is exactly the energy I need today.", ts: "18m" },
+  { handle: "@random_observer", name: "Jake Williams", text: "This woman at Target just negotiated with a 2-year-old like a UN diplomat. Apparently she's @krichelle. Impressive.", ts: "24m" },
+  { handle: "@coffee_enthusiast", name: "Emma Rodriguez", text: "Barista here - @krichelle ordered while doing napkin origami with her kid. Customer service goals.", ts: "31m" },
+  { handle: "@aurora_fan_23", name: "Alex Thompson", text: "Someone recommended the perfect Aurora track for my mood today. Thank you @krichelle, you have excellent taste.", ts: "37m" },
+  { handle: "@parenting_wins", name: "Daily Parent", text: "@krichelle turning broccoli into 'dinosaur trees' is the kind of creative parenting we all aspire to.", ts: "42m" },
+  { handle: "@music_discovery", name: "Tyler Brooks", text: "@krichelle's music recommendations are absolutely flawless. Following her playlists changed my whole vibe.", ts: "48m" },
+  { handle: "@target_shopper", name: "Lisa Kim", text: "Just saw the most graceful toddler negotiation I've ever witnessed. @krichelle is basically a superhero.", ts: "54m" },
 ];
 
 export const SLIDES = [

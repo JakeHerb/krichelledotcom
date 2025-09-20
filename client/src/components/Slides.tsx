@@ -79,11 +79,11 @@ export default function Slides() {
       >
         {/* Header */}
         <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20 text-center">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-white drop-shadow-lg mb-4">
             Our Journey
           </h2>
           {isInView && (
-            <p className="text-primary-foreground/80 text-sm">
+            <p className="text-white/90 text-sm drop-shadow">
               Use arrow keys or swipe to navigate
             </p>
           )}
@@ -108,14 +108,14 @@ export default function Slides() {
               data-testid={`slide-${index}`}
             >
               <div className="relative w-full h-full">
-                {/* Background image */}
+                {/* Background image with fallback */}
                 <div 
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                   style={{ 
-                    backgroundImage: `url(${slide.src.startsWith('@assets') ? 
-                      slide.src.replace('@assets', '/attached_assets') : 
-                      slide.src})`,
-                    filter: 'brightness(0.6)',
+                    backgroundImage: slide.src.startsWith('@assets') ? 
+                      `url(${slide.src.replace('@assets', '/attached_assets')}), linear-gradient(135deg, hsl(var(--primary)/0.3), hsl(var(--accent)/0.4))` : 
+                      `url(${slide.src}), linear-gradient(135deg, hsl(var(--primary)/0.3), hsl(var(--accent)/0.4))`,
+                    filter: 'brightness(0.7)',
                     backgroundSize: 'cover'
                   }}
                 />
@@ -131,10 +131,10 @@ export default function Slides() {
                     transition={{ delay: 0.3, duration: 0.6 }}
                     className="max-w-2xl space-y-4"
                   >
-                    <h3 className="text-3xl md:text-4xl font-serif font-bold text-primary-foreground">
+                    <h3 className="text-3xl md:text-4xl font-serif font-bold text-white drop-shadow-lg">
                       {slide.title}
                     </h3>
-                    <p className="text-lg md:text-xl text-primary-foreground/90 leading-relaxed">
+                    <p className="text-lg md:text-xl text-white/95 leading-relaxed drop-shadow">
                       {slide.caption}
                     </p>
                   </motion.div>
@@ -150,7 +150,7 @@ export default function Slides() {
             <button
               onClick={prevSlide}
               disabled={currentSlide === 0}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 p-3 rounded-full bg-background/20 backdrop-blur-sm border border-primary/30 text-primary-foreground hover:bg-background/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 p-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               data-testid="slides-prev"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -159,7 +159,7 @@ export default function Slides() {
             <button
               onClick={nextSlide}
               disabled={currentSlide === SLIDES.length - 1}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 p-3 rounded-full bg-background/20 backdrop-blur-sm border border-primary/30 text-primary-foreground hover:bg-background/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 p-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               data-testid="slides-next"
             >
               <ChevronRight className="w-6 h-6" />
@@ -175,8 +175,8 @@ export default function Slides() {
               onClick={() => setCurrentSlide(index)}
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
                 index === currentSlide 
-                  ? 'bg-primary scale-125' 
-                  : 'bg-primary-foreground/30 hover:bg-primary-foreground/50'
+                  ? 'bg-white scale-125 shadow-lg' 
+                  : 'bg-white/40 hover:bg-white/60'
               }`}
               data-testid={`slide-dot-${index}`}
             />
