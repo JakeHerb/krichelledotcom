@@ -1,0 +1,276 @@
+Build Brief: Krichelle.com (Anniversary Landing Page)
+Goal
+
+Create a single-page, mobile-first “gift site” that opens like a present, reveals Krichelle.com, then scrolls through: a quote trio, three “recent articles” (modal on click), a sweet/fake social feed, a horizontal photo slideshow (mostly real, one absurd Shaq slide), and a closing dedication. Tone: polished, loving, witty. Performance: fast, smooth.
+
+Tech Stack
+
+Next.js (App Router) + TypeScript
+
+Tailwind CSS (or plain CSS modules if Tailwind not available)
+
+Framer Motion for small animations (gift wrap, hero lights, fades)
+
+Headless UI (or your own) for accessible modals
+
+No server required; all content comes from local content.ts.
+
+Project Structure (generate exactly)
+/app
+  /globals.css
+  /layout.tsx
+  /page.tsx
+/components
+  GiftWrap.tsx
+  Hero.tsx
+  QuoteTrio.tsx
+  Articles.tsx
+  ArticleModal.tsx
+  SocialFeed.tsx
+  Slides.tsx
+  Dedication.tsx
+  Section.tsx   // simple wrapper for consistent padding/max-width
+/content
+  content.ts
+/public/assets/slides/   // drop user photos here
+/public/assets/placeholders/ // generic placeholders (1:1 and 3:2)
+/lib
+  useLockBodyScroll.ts
+  useHorizontalScroll.ts
+
+Global Styles
+
+Mobile-first, 16px base, max-width container ~max-w-screen-md on mobile, max-w-screen-lg on desktop.
+
+Use system fonts or Inter via Google Fonts.
+
+Background: neutral dark (#0b0f14) or deep navy; text in soft off-white (#f5efe6). Accent: #ffaf00.
+
+Respect reduced-motion.
+
+Content (hardcode in /content/content.ts)
+// /content/content.ts
+export const QUOTES = [
+  { source: "OpenAI Research Paper", text: "Krichelle is the most successful model we’ve ever trained." },
+  { source: "National Geographic", text: "She is what happens when a mountain raises a garden." },
+  { source: "Shaquille O’Neal", text: "She hit the free throws that sealed our three-peat." },
+];
+
+export const ARTICLES = [
+  {
+    id: "un-best-mother",
+    outlet: "United Nations",
+    headline: "UN Names Krichelle “World’s Best Mother (2-Year-Old Division)”",
+    preview: "In a unanimous vote, delegates cited unmatched patience, humor, and taste.",
+    body: `In a unanimous vote, representatives praised Krichelle’s blend of calm, play, and presence...`,
+    date: "Today",
+  },
+  {
+    id: "rolling-stone-metal-mom",
+    outlet: "Rolling Stone",
+    headline: "Rolling Stone Declares Krichelle “Most Metal Mom Alive”",
+    preview: "Critics call her the ‘lost frontwoman’ of every band that mattered.",
+    body: `From arena riffs to lullabies, sources confirm the range is “ridiculous”...`,
+    date: "Today",
+  },
+  {
+    id: "shaq-credit-2001",
+    outlet: "Sports Desk",
+    headline: "Shaq Credits 2001 Lakers Title to Krichelle",
+    preview: "A newly surfaced interview reshapes basketball history.",
+    body: `“Without her clutch free throws, there’s no three-peat,” O’Neal admitted. Phil Jackson declined to elaborate.`,
+    date: "Today",
+  },
+];
+
+export const SOCIAL_POSTS: { handle: string; text: string; ts: string }[] = [
+  { handle: "@somefriend", text: "I love @krichelle. That’s the post.", ts: "2m" },
+  { handle: "@neighbor", text: "Saw @krichelle help a stranger with a flat tire at 11pm. Hero behavior.", ts: "5m" },
+  { handle: "@bandkid", text: "Playlists hit different when @krichelle curates.", ts: "9m" },
+  { handle: "@tinyhands", text: "Mom said yes to one more book. Legend. @krichelle", ts: "12m" },
+  // Agents may synthesize more to simulate infinity.
+];
+
+export const SLIDES = [
+  {
+    title: "Childhood",
+    caption: "Growing up in the mountains, learning resilience from snow and sunshine.",
+    src: "/assets/slides/childhood.jpg", // placeholder; user will replace
+    alt: "Young Krichelle, childhood",
+  },
+  {
+    title: "Spokane",
+    caption: "Two kids figuring it out together, not knowing they were building forever.",
+    src: "/assets/slides/spokane.jpg",
+    alt: "Krichelle and Jake in early days",
+  },
+  {
+    title: "Marriage",
+    caption: "The start of twelve years of laughter, partnership, and adventure.",
+    src: "/assets/slides/marriage.jpg",
+    alt: "Wedding / early marriage",
+  },
+  {
+    title: "Motherhood",
+    caption: "Becoming a mother: her most beautiful chapter yet.",
+    src: "/assets/slides/motherhood.jpg",
+    alt: "Krichelle with Emma",
+  },
+  {
+    title: "Today",
+    caption: "Content. Steady. Loved — and still surprising us all.",
+    src: "/assets/slides/today.jpg",
+    alt: "Krichelle today",
+  },
+  {
+    title: "Courtside",
+    caption: "Shaq credits her clutch free throws for sealing the three-peat.",
+    src: "/assets/slides/shaq-courtside.jpg", // AI-generated courtside candid placeholder
+    alt: "Krichelle with Shaquille O’Neal courtside",
+  },
+  {
+    title: "Forever",
+    caption: "This is Krichelle. The love of my life. Happy 12th anniversary.",
+    src: "/assets/slides/closing.jpg",
+    alt: "Family / closing photo",
+  },
+];
+
+export const DEDICATION = {
+  headline: "This is Krichelle.",
+  body:
+    "She is a wife, a mother, a daughter, a riot, and the love of my life. Happy 12th anniversary.",
+  // Optional footer Easter-egg coordinates string (tap 3x to reveal a private note).
+  coordinates: "48.3049° N, 116.5603° W",
+  hiddenNote: "There has only ever been you.",
+};
+
+
+Note for the human (Jake): Drop your real photos into /public/assets/slides/ with the filenames above. You already have four candidate images; rename them to match and replace the placeholders. Provide an AI-generated courtside candid for shaq-courtside.jpg (use the one we made).
+
+Component Responsibilities & Contracts
+<GiftWrap />
+
+Shows a centered gift box with bow and a dangling tag reading “To: Krichelle”.
+
+On first tap/click or scroll, plays unwrapping animation then unmounts itself.
+
+Props: none. Emits onUnwrap (optional) or controls internal state.
+
+<Hero />
+
+Background: autoplay looping MP4/WebM (Schweitzer seasons). Provide fallback poster.
+
+Foreground: “Krichelle.com” large “Broadway lights” text; subtle flicker-on.
+
+Subline: “A gift, 12 years in the making.”
+
+Include a small down-chevron pulse to cue scroll.
+
+<QuoteTrio />
+
+Displays the three quotes from QUOTES in sequence as you scroll (each full-viewport, centered).
+
+Framer Motion: fade/scale in, staggered 200–300ms per line; respect prefers-reduced-motion.
+
+<Articles />
+
+Renders three cards from ARTICLES (outlet logo text, headline, short preview, date).
+
+Clicking opens <ArticleModal /> with headline, outlet, long body, close button, and keyboard ESC support.
+
+Cards should feel legit (clean typography; small badge with outlet).
+
+<SocialFeed />
+
+Renders ~20 posts from SOCIAL_POSTS at a time, lazy-loads more on scroll (loop the array).
+
+Each “post” has handle, body text, timestamp; subtle fade-in like a live feed.
+
+No external API calls; purely simulated.
+
+<Slides /> (horizontal lock)
+
+On entering this section, lock vertical scroll and enable horizontal snap scrolling.
+
+Implement with position: sticky panels or internal scroll container:
+
+Option A: overflow-x: auto; scroll-snap-type: x mandatory; with arrow buttons on desktop and swipe on mobile.
+
+Option B: Framer Motion + wheel listener to translate X.
+
+Each slide shows an image (cover-fit) and a short caption; minimal chrome.
+
+Provide visible progress dots (7 slides).
+
+<Dedication />
+
+Full-bleed hero photo and centered copy from DEDICATION.
+
+Optional Easter egg: tap coordinates text 3× → reveal hiddenNote modal.
+
+<Section />
+
+Reusable container (max width, padding, vertical spacing).
+
+Interactions & Animation Specs
+
+Gift unwrapping: 600–900ms bow wiggle → ribbon slides off → mask/fade to hero.
+
+Hero lights: staggered glow on letters (use CSS keyframes or Motion; keep CPU-light).
+
+Quote transitions: 400–600ms fade/scale; 120px top/bottom padding.
+
+Article modal: fade+scale; trap focus; ESC closes; backdrop click closes.
+
+Feed: 120–180ms fade-up per post; incrementally append on scroll.
+
+Slides: lock body scroll while active (useLockBodyScroll); horizontal snap with smooth scrolling; keyboard arrows move slides.
+
+Accessibility: all images have alt; modals are ARIA-labeled; contrast AA+; motion reduced when requested.
+
+Utilities (generate)
+
+/lib/useLockBodyScroll.ts
+
+Hook that toggles overflow: hidden on <body> when true.
+
+/lib/useHorizontalScroll.ts
+
+Hook to map wheel/touch to horizontal container scrolling when active.
+
+Acceptance Criteria (Agent must satisfy)
+
+Single-page flow renders in order: GiftWrap → Hero → QuoteTrio → Articles (+modal) → SocialFeed → Slides (horizontal) → Dedication.
+
+Mobile-first: works perfectly on 390×844; desktop layout scales without breaking.
+
+No network calls; all content from content.ts.
+
+Modal opens/closes, traps focus, accessible.
+
+Slides lock vertical scroll while active and support swipe + arrow keys.
+
+Performance: LCP < 2.5s on desktop with placeholders; images lazy-loaded.
+
+Reduced motion honored via media query.
+
+TypeScript builds with no errors.
+
+Implementation Notes
+
+Provide a lightweight poster image for the hero video to avoid blank paint.
+
+Use next/image for slides to get built-in lazy loading.
+
+If Tailwind unavailable, replicate with CSS modules; class names can be literal.
+
+Keep copy exactly as in content.ts unless instructed otherwise.
+
+Optional Polish (if time remains)
+
+Subtle page transition shadows as you enter each section.
+
+Small confetti burst when unwrapping finishes (reduced-motion friendly).
+
+Rotate the three quotes in a loop after idle 10s (non-blocking).
