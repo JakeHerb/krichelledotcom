@@ -1,0 +1,80 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import heroImage from "@assets/generated_images/Romantic_hero_background_83dfa8e9.png";
+
+export default function Hero() {
+  return (
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
+      {/* Background */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ 
+          backgroundImage: `url(${heroImage})`,
+          filter: 'brightness(0.4)'
+        }}
+      />
+      
+      {/* Overlay gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/40 to-background/60" />
+      
+      {/* Content */}
+      <div className="relative z-10 text-center px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="space-y-8"
+        >
+          {/* Broadway lights effect */}
+          <motion.h1 
+            className="text-6xl md:text-8xl font-serif font-bold text-primary-foreground relative"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 2, delay: 1 }}
+            data-testid="hero-title"
+          >
+            <motion.span
+              className="inline-block"
+              animate={{ 
+                textShadow: [
+                  "0 0 20px #ffaf00, 0 0 30px #ffaf00, 0 0 40px #ffaf00",
+                  "0 0 10px #ffaf00, 0 0 20px #ffaf00, 0 0 30px #ffaf00",
+                  "0 0 20px #ffaf00, 0 0 30px #ffaf00, 0 0 40px #ffaf00"
+                ]
+              }}
+              transition={{ 
+                repeat: Infinity,
+                duration: 3,
+                ease: "easeInOut"
+              }}
+            >
+              Krichelle.com
+            </motion.span>
+          </motion.h1>
+          
+          <motion.p 
+            className="text-xl md:text-2xl text-primary-foreground/90 font-light"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1.5 }}
+            data-testid="hero-subtitle"
+          >
+            A gift, 12 years in the making.
+          </motion.p>
+        </motion.div>
+      </div>
+      
+      {/* Scroll indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        animate={{ y: [0, 10, 0] }}
+        transition={{ repeat: Infinity, duration: 2 }}
+        data-testid="scroll-indicator"
+      >
+        <ChevronDown className="w-8 h-8 text-primary" />
+      </motion.div>
+    </section>
+  );
+}
