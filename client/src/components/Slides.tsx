@@ -5,22 +5,21 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SLIDES } from "../../../content/content";
 import Section from "./Section";
-import { useLockBodyScroll } from "../../../lib/useLockBodyScroll";
+// Removed useLockBodyScroll import - was causing scroll issues
 
 export default function Slides() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  // Lock body scroll when slides are in view
-  useLockBodyScroll(isInView);
+  // Removed body scroll lock - was causing users to get stuck on the page
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { threshold: 0.5 }
+      { threshold: 0.3, rootMargin: '0px 0px -20% 0px' }
     );
 
     if (sectionRef.current) {
@@ -116,7 +115,14 @@ export default function Slides() {
                     backgroundImage: `url(${slide.src.startsWith('@assets') ? 
                       slide.src.replace('@assets', '/attached_assets') : 
                       slide.src})`,
-                    filter: 'brightness(0.4)'
+                    filter: 'brightness(0.6)',
+                    backgroundSize: 'cover',
+                    backgroundAttachment: 'fixed'
+                  }}
+                  onError={(e) => {
+                    console.log('Failed to load image:', slide.src);
+                    // Set a fallback background color
+                    (e.target as HTMLElement).style.background = 'linear-gradient(135deg, hsl(var(--primary)/0.3), hsl(var(--muted)/0.5))';
                   }}
                 />
                 

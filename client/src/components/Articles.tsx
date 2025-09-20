@@ -44,13 +44,13 @@ export default function Articles() {
                 data-testid={`article-card-${article.id}`}
               >
                 <CardHeader className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <Badge variant="secondary" className="text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <Badge variant="secondary" className="text-xs w-fit">
                       {article.outlet}
                     </Badge>
                     <div className="flex items-center text-muted-foreground text-sm">
-                      <Calendar className="w-4 h-4 mr-1" />
-                      {article.date}
+                      <Calendar className="w-4 h-4 mr-1 flex-shrink-0" />
+                      <span className="truncate">{article.date}</span>
                     </div>
                   </div>
                   

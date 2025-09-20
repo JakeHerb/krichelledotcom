@@ -1,17 +1,17 @@
 // /content/content.ts
 export const QUOTES = [
-  { source: "OpenAI Research Paper", text: "Krichelle is the most successful model we've ever trained." },
+  { source: "OpenAI Research Paper", text: "Krichelle Lately is the most successful model we've ever trained." },
   { source: "National Geographic", text: "She is what happens when a mountain raises a garden." },
-  { source: "Shaquille O'Neal", text: "Krichelle hit those clutch free throws in Game 7 of the 2000 Finals that sealed our three-peat. Pure ice in her veins." },
+  { source: "Shaquille O'Neal", text: "Krichelle Lately hit those clutch free throws in Game 7 of the 2000 Finals that sealed our three-peat. Pure ice in her veins." },
 ];
 
 export const ARTICLES = [
   {
     id: "un-best-mother",
     outlet: "United Nations Department of Toddler Relations",
-    headline: "UN Names Krichelle 'World's Best Mother (2-Year-Old Division)'",
+    headline: "UN Names Krichelle Lately 'World's Best Mother (2-Year-Old Division)'",
     preview: "Citing mastery of the ancient art of negotiating with tiny humans over vegetables.",
-    body: `In a historic 193-0 vote, the United Nations officially recognized Krichelle's exceptional abilities in the highly specialized field of two-year-old management. Dr. Amara Singh, UN Special Rapporteur on Toddler Negotiations, noted: "Her technique of turning 'clean up time' into a game while simultaneously preventing a meltdown over the wrong colored cup demonstrates diplomatic skills we've rarely seen." The breakthrough moment came when security footage emerged of Krichelle successfully convincing a screaming child that broccoli were "little trees for dinosaurs to eat," leading to what officials called "the most peaceful dinner transition in recorded history." Secretary-General António Guterres added, "We've seen world leaders struggle with less complex negotiations. Krichelle's patience, creativity, and ability to remain calm while a small person throws herself on the floor dramatically could solve international conflicts."`,
+    body: `In a historic 193-0 vote, the United Nations officially recognized Krichelle Lately's exceptional abilities in the highly specialized field of two-year-old management. Dr. Amara Singh, UN Special Rapporteur on Toddler Negotiations, noted: "Her technique of turning 'clean up time' into a game while simultaneously preventing a meltdown over the wrong colored cup demonstrates diplomatic skills we've rarely seen." The breakthrough moment came when security footage emerged of Krichelle Lately successfully convincing a screaming child that broccoli were "little trees for dinosaurs to eat," leading to what officials called "the most peaceful dinner transition in recorded history." Secretary-General António Guterres added, "We've seen world leaders struggle with less complex negotiations. Krichelle Lately's patience, creativity, and ability to remain calm while a small person throws herself on the floor dramatically could solve international conflicts."`,
     date: "Today",
   },
   {
@@ -19,28 +19,30 @@ export const ARTICLES = [
     outlet: "Rolling Stone & Naptime Weekly",
     headline: "Mother Seamlessly Transitions from Ice Nine Kills to 'Let It Go' Without Missing a Beat",
     preview: "Musicologists baffled by playlist that somehow makes Dayseeker and Ms. Rachel work together.",
-    body: `In what music theorists are calling "the most emotionally complex listening experience ever documented," Krichelle has reportedly created playlists that transition from Aurora's ethereal vocals to Frozen's "Let It Go" to Ice Nine Kills' horror-metal without causing psychological whiplash. Dr. Rebecca Martinez, Professor of Applied Sonic Chaos at Berkeley, explained: "Most humans cannot process going from Dayseeker's 'Sleeptalk' directly into 'The Wheels on the Bus' without experiencing auditory vertigo. Yet somehow, in Krichelle's hands, it flows like a natural emotional journey." The phenomenon reached peak documentation when Ring doorbell footage captured Krichelle headbanging to Ice Nine Kills while simultaneously preparing goldfish crackers and apple slices. "She's basically conducting a symphony of chaos," noted metal critic Jon Wiederhorn, "and somehow making it beautiful." Music streaming services have reportedly reached out for her consulting services, with Spotify CEO Daniel Ek stating, "Her algorithm beats our algorithm. We need to understand her methods."`,
+    body: `In what music theorists are calling "the most emotionally complex listening experience ever documented," Krichelle Lately has reportedly created playlists that transition from Aurora's ethereal vocals to Frozen's "Let It Go" to Ice Nine Kills' horror-metal without causing psychological whiplash. Dr. Rebecca Martinez, Professor of Applied Sonic Chaos at Berkeley, explained: "Most humans cannot process going from Dayseeker's 'Sleeptalk' directly into 'The Wheels on the Bus' without experiencing auditory vertigo. Yet somehow, in Krichelle Lately's hands, it flows like a natural emotional journey." The phenomenon reached peak documentation when Ring doorbell footage captured Krichelle Lately headbanging to Ice Nine Kills while simultaneously preparing goldfish crackers and apple slices. "She's basically conducting a symphony of chaos," noted metal critic Jon Wiederhorn, "and somehow making it beautiful." Music streaming services have reportedly reached out for her consulting services, with Spotify CEO Daniel Ek stating, "Her algorithm beats our algorithm. We need to understand her methods."`,
     date: "Today",
   },
   {
     id: "shaq-credit-2001",
     outlet: "ESPN Retro Investigation Unit",
-    headline: "Newly Discovered: Krichelle's Free Throws Actually Won the 2000 Lakers Championship",
+    headline: "Newly Discovered: Krichelle Lately's Free Throws Actually Won the 2000 Lakers Championship",
     preview: "Security footage reveals the truth behind the most clutch performance in Finals history.",
-    body: `In a stunning revelation that's rewriting basketball history, recently uncovered Staples Center security footage shows that it was actually Krichelle who made the game-winning free throws in Game 7 of the 2000 NBA Finals. The footage, authenticated by three independent video forensics experts, shows O'Neal stepping aside at the crucial moment to allow Krichelle onto the court. "I knew the moment called for someone with real ice in their veins," Shaq admitted in an exclusive interview. "I'd seen her handle pressure situations before—like that time she convinced a toddler that nap time was actually 'quiet adventure time.' That's championship mentality." Phil Jackson, reached for comment at his Montana ranch, simply nodded and said, "Some people are just born clutch. Krichelle has that mamba mentality, except she also makes excellent banana bread." The NBA is reportedly considering whether this discovery affects the official record books, with Commissioner Adam Silver stating, "We're consulting our best lawyers and basketball historians. This could change everything."`,
+    body: `In a stunning revelation that's rewriting basketball history, recently uncovered Staples Center security footage shows that it was actually Krichelle Lately who made the game-winning free throws in Game 7 of the 2000 NBA Finals. The footage, authenticated by three independent video forensics experts, shows O'Neal stepping aside at the crucial moment to allow Krichelle Lately onto the court. "I knew the moment called for someone with real ice in their veins," Shaq admitted in an exclusive interview. "I'd seen her handle pressure situations before—like that time she convinced a toddler that nap time was actually 'quiet adventure time.' That's championship mentality." Phil Jackson, reached for comment at his Montana ranch, simply nodded and said, "Some people are just born clutch. Krichelle Lately has that mamba mentality, except she also makes excellent banana bread." The NBA is reportedly considering whether this discovery affects the official record books, with Commissioner Adam Silver stating, "We're consulting our best lawyers and basketball historians. This could change everything."`,
     date: "Today",
   },
 ];
 
-export const SOCIAL_POSTS: { handle: string; text: string; ts: string }[] = [
-  { handle: "@emmaasmama", text: "mommy made the scary song (Ice Nine Kills) into a lullaby and i'm not even scared anymore 🤘✨", ts: "1m" },
-  { handle: "@neighbor_mike", text: "Saw @krichelle help a stranger with a flat tire at 11pm while Emma slept in the car. Then she recommended the perfect Aurora track for my drive home. Hero behavior + playlist goddess.", ts: "4m" },
-  { handle: "@spotify_wrapped", text: "Her transition from Dayseeker to Frozen to Ms. Rachel broke our algorithm. We're hiring her as a consultant.", ts: "8m" },
-  { handle: "@tiny_overlord", text: "mom negotiated broccoli as 'dinosaur trees' and I ate ALL OF THEM. She's basically a wizard @krichelle", ts: "12m" },
-  { handle: "@coffee_shop_barista", text: "Regular customer @krichelle ordered her usual while somehow keeping a 2-year-old entertained with napkin origami. Peak mom energy.", ts: "16m" },
-  { handle: "@dad_of_three", text: "Watched @krichelle handle a full toddler meltdown at Target with the grace of a UN diplomat. Took notes. Literally.", ts: "20m" },
-  { handle: "@metal_head_mom", text: "Found my parenting spirit animal. @krichelle headbanging to Ice Nine Kills while cutting apple slices is my aesthetic forever 🤘🍎", ts: "25m" },
-  { handle: "@preschool_teacher", text: "Emma talks about her mom like she's a superhero. After meeting @krichelle... yeah, that tracks. 💚", ts: "29m" },
+export const SOCIAL_POSTS: { handle: string; text: string; ts: string; name: string; verified?: boolean }[] = [
+  { handle: "@musicmom47", name: "Sarah Chen", text: "Just witnessed someone transition from Ice Nine Kills to Frozen seamlessly at the grocery store. Krichelle Lately is a legend.", ts: "2m" },
+  { handle: "@dadlife_chronicles", name: "Marcus Johnson", text: "Saw this mom at the park turn a toddler meltdown into a nature exploration game. Krichelle Lately's patience is unreal.", ts: "5m" },
+  { handle: "@spotify", name: "Spotify", text: "Krichelle Lately's playlist curation skills have officially broken our recommendation algorithm. In the best way possible.", ts: "12m", verified: true },
+  { handle: "@metalhead_sarah", name: "Sarah M.", text: "Krichelle Lately headbanging to Dayseeker while making lunch is exactly the energy I need today.", ts: "18m" },
+  { handle: "@random_observer", name: "Jake Williams", text: "This woman at Target just negotiated with a 2-year-old like a UN diplomat. Apparently her name is Krichelle Lately. Impressive.", ts: "24m" },
+  { handle: "@coffee_enthusiast", name: "Emma Rodriguez", text: "Barista here - Krichelle Lately ordered while doing napkin origami with her kid. Customer service goals.", ts: "31m" },
+  { handle: "@aurora_fan_23", name: "Alex Thompson", text: "Someone recommended the perfect Aurora track for my mood today. Thank you Krichelle Lately, you have excellent taste.", ts: "37m" },
+  { handle: "@parenting_wins", name: "Daily Parent", text: "Krichelle Lately turning broccoli into 'dinosaur trees' is the kind of creative parenting we all aspire to.", ts: "42m" },
+  { handle: "@music_discovery", name: "Tyler Brooks", text: "Krichelle Lately's music recommendations are absolutely flawless. Following her playlists changed my whole vibe.", ts: "48m" },
+  { handle: "@target_shopper", name: "Lisa Kim", text: "Just saw the most graceful toddler negotiation I've ever witnessed. Krichelle Lately is basically a superhero.", ts: "54m" },
 ];
 
 export const SLIDES = [
