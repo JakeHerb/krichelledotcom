@@ -37,12 +37,15 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
             className="absolute inset-0"
             style={{
               background: `
-                radial-gradient(circle at 25% 25%, #4a7c59 2px, transparent 2px),
-                radial-gradient(circle at 75% 75%, #4a7c59 2px, transparent 2px),
-                linear-gradient(135deg, #2d5a3d, #4a7c59, #2d5a3d)
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4) 1px, transparent 1px),
+                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.2) 1.5px, transparent 1.5px),
+                linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.05) 75%),
+                linear-gradient(135deg, #b91c1c, #dc2626, #ef4444, #dc2626, #b91c1c)
               `,
-              backgroundSize: '30px 30px, 30px 30px, 100% 100%',
-              backgroundPosition: '0 0, 15px 15px, 0 0'
+              backgroundSize: '40px 40px, 25px 25px, 60px 60px, 100% 100%',
+              backgroundPosition: '0 0, 20px 30px, 0 0, 0 0',
+              filter: 'brightness(1.1) contrast(1.05)',
+              boxShadow: 'inset 0 0 100px rgba(255,255,255,0.1)'
             }}
             animate={isUnwrapping ? { scale: 1.1, opacity: 0.8 } : {}}
             transition={{ duration: 0.6 }}
@@ -50,10 +53,20 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
 
           {/* Vertical ribbon */}
           <motion.div
-            className="absolute top-0 left-1/2 w-16 h-full bg-primary shadow-2xl transform -translate-x-1/2"
+            className="absolute top-0 left-1/2 w-20 h-full shadow-2xl transform -translate-x-1/2"
             style={{
-              background: 'linear-gradient(to right, #4a7c59, #5a8f69, #4a7c59)',
-              filter: 'drop-shadow(0 0 20px rgba(74, 124, 89, 0.5))'
+              background: `
+                linear-gradient(to right, 
+                  #16a34a, 
+                  #22c55e, 
+                  #4ade80, 
+                  #22c55e, 
+                  #16a34a
+                ),
+                linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%)
+              `,
+              filter: 'drop-shadow(0 0 25px rgba(34, 197, 94, 0.4)) brightness(1.2)',
+              boxShadow: 'inset 0 0 20px rgba(255,255,255,0.2)'
             }}
             animate={isUnwrapping ? { 
               x: '-100vw',
@@ -69,10 +82,20 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
 
           {/* Horizontal ribbon */}
           <motion.div
-            className="absolute top-1/2 left-0 w-full h-16 bg-primary shadow-2xl transform -translate-y-1/2"
+            className="absolute top-1/2 left-0 w-full h-20 shadow-2xl transform -translate-y-1/2"
             style={{
-              background: 'linear-gradient(to bottom, #4a7c59, #5a8f69, #4a7c59)',
-              filter: 'drop-shadow(0 0 20px rgba(74, 124, 89, 0.5))'
+              background: `
+                linear-gradient(to bottom, 
+                  #16a34a, 
+                  #22c55e, 
+                  #4ade80, 
+                  #22c55e, 
+                  #16a34a
+                ),
+                linear-gradient(0deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%)
+              `,
+              filter: 'drop-shadow(0 0 25px rgba(34, 197, 94, 0.4)) brightness(1.2)',
+              boxShadow: 'inset 0 0 20px rgba(255,255,255,0.2)'
             }}
             animate={isUnwrapping ? { 
               y: '100vh',
@@ -108,46 +131,66 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
             <div className="relative">
               {/* Bow center */}
               <div 
-                className="w-12 h-8 rounded-lg shadow-xl"
+                className="w-14 h-10 rounded-lg shadow-xl"
                 style={{
-                  background: 'linear-gradient(135deg, #5a8f69, #4a7c59)',
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))'
+                  background: `
+                    linear-gradient(135deg, #16a34a, #22c55e, #4ade80, #22c55e, #15803d),
+                    radial-gradient(ellipse at top, rgba(255,255,255,0.4), transparent)
+                  `,
+                  filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.4)) brightness(1.15)',
+                  boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.1)'
                 }}
               />
               
               {/* Bow loops */}
               <div 
-                className="absolute -left-6 top-0 w-6 h-8 rounded-full"
+                className="absolute -left-8 top-0 w-8 h-10 rounded-full"
                 style={{
-                  background: 'linear-gradient(135deg, #5a8f69, #4a7c59)',
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  transform: 'perspective(100px) rotateY(-20deg)'
+                  background: `
+                    linear-gradient(135deg, #16a34a, #22c55e, #4ade80, #22c55e, #15803d),
+                    radial-gradient(ellipse at top left, rgba(255,255,255,0.5), transparent)
+                  `,
+                  filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.4)) brightness(1.1)',
+                  transform: 'perspective(100px) rotateY(-25deg)',
+                  boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3)'
                 }}
               />
               <div 
-                className="absolute -right-6 top-0 w-6 h-8 rounded-full"
+                className="absolute -right-8 top-0 w-8 h-10 rounded-full"
                 style={{
-                  background: 'linear-gradient(135deg, #5a8f69, #4a7c59)',
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  transform: 'perspective(100px) rotateY(20deg)'
+                  background: `
+                    linear-gradient(135deg, #16a34a, #22c55e, #4ade80, #22c55e, #15803d),
+                    radial-gradient(ellipse at top right, rgba(255,255,255,0.5), transparent)
+                  `,
+                  filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.4)) brightness(1.1)',
+                  transform: 'perspective(100px) rotateY(25deg)',
+                  boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3)'
                 }}
               />
               
               {/* Bow tails */}
               <div 
-                className="absolute -bottom-8 -left-4 w-4 h-12 rounded-b-full"
+                className="absolute -bottom-10 -left-5 w-5 h-14 rounded-b-full"
                 style={{
-                  background: 'linear-gradient(135deg, #5a8f69, #4a7c59)',
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  transform: 'rotate(-15deg)'
+                  background: `
+                    linear-gradient(135deg, #16a34a, #22c55e, #4ade80, #15803d),
+                    linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)
+                  `,
+                  filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.4)) brightness(1.1)',
+                  transform: 'rotate(-18deg)',
+                  boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.2)'
                 }}
               />
               <div 
-                className="absolute -bottom-8 -right-4 w-4 h-12 rounded-b-full"
+                className="absolute -bottom-10 -right-5 w-5 h-14 rounded-b-full"
                 style={{
-                  background: 'linear-gradient(135deg, #5a8f69, #4a7c59)',
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))',
-                  transform: 'rotate(15deg)'
+                  background: `
+                    linear-gradient(135deg, #16a34a, #22c55e, #4ade80, #15803d),
+                    linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)
+                  `,
+                  filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.4)) brightness(1.1)',
+                  transform: 'rotate(18deg)',
+                  boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.2)'
                 }}
               />
             </div>
@@ -175,7 +218,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
             <div className="text-center space-y-2">
               <p className="font-serif text-lg text-card-foreground font-medium">To:</p>
               <p className="font-serif text-xl text-primary font-bold">Krichelle</p>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-sm">
                 🎵 💚 🐱 🌲
               </div>
             </div>
@@ -203,13 +246,15 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 className="absolute inset-0 w-1/2"
                 style={{
                   background: `
-                    radial-gradient(circle at 25% 25%, #4a7c59 2px, transparent 2px),
-                    radial-gradient(circle at 75% 75%, #4a7c59 2px, transparent 2px),
-                    linear-gradient(135deg, #2d5a3d, #4a7c59, #2d5a3d)
+                    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4) 1px, transparent 1px),
+                    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.2) 1.5px, transparent 1.5px),
+                    linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.05) 75%),
+                    linear-gradient(135deg, #b91c1c, #dc2626, #ef4444, #dc2626, #b91c1c)
                   `,
-                  backgroundSize: '30px 30px, 30px 30px, 100% 100%',
-                  backgroundPosition: '0 0, 15px 15px, 0 0',
-                  clipPath: 'polygon(0 0, 100% 0, 95% 20%, 100% 40%, 90% 60%, 100% 80%, 95% 100%, 0 100%)'
+                  backgroundSize: '40px 40px, 25px 25px, 60px 60px, 100% 100%',
+                  backgroundPosition: '0 0, 20px 30px, 0 0, 0 0',
+                  clipPath: 'polygon(0 0, 100% 0, 95% 20%, 100% 40%, 90% 60%, 100% 80%, 95% 100%, 0 100%)',
+                  filter: 'brightness(1.1) contrast(1.05)'
                 }}
                 animate={{
                   x: '-100%',
@@ -224,13 +269,15 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 className="absolute inset-0 left-1/2 w-1/2"
                 style={{
                   background: `
-                    radial-gradient(circle at 25% 25%, #4a7c59 2px, transparent 2px),
-                    radial-gradient(circle at 75% 75%, #4a7c59 2px, transparent 2px),
-                    linear-gradient(135deg, #2d5a3d, #4a7c59, #2d5a3d)
+                    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4) 1px, transparent 1px),
+                    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.2) 1.5px, transparent 1.5px),
+                    linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.1) 25%, rgba(255,255,255,0.1) 50%, transparent 50%, transparent 75%, rgba(255,255,255,0.05) 75%),
+                    linear-gradient(135deg, #b91c1c, #dc2626, #ef4444, #dc2626, #b91c1c)
                   `,
-                  backgroundSize: '30px 30px, 30px 30px, 100% 100%',
-                  backgroundPosition: '0 0, 15px 15px, 0 0',
-                  clipPath: 'polygon(5% 0, 100% 0, 100% 100%, 0 100%, 5% 80%, 0 60%, 10% 40%, 0 20%)'
+                  backgroundSize: '40px 40px, 25px 25px, 60px 60px, 100% 100%',
+                  backgroundPosition: '0 0, 20px 30px, 0 0, 0 0',
+                  clipPath: 'polygon(5% 0, 100% 0, 100% 100%, 0 100%, 5% 80%, 0 60%, 10% 40%, 0 20%)',
+                  filter: 'brightness(1.1) contrast(1.05)'
                 }}
                 animate={{
                   x: '100%',
