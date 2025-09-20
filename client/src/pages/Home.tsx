@@ -14,7 +14,10 @@ export default function Home() {
   const [showGift, setShowGift] = useState(true);
 
   const handleUnwrap = () => {
-    setShowGift(false);
+    // Add a slight delay to allow the unwrapping animation to complete
+    setTimeout(() => {
+      setShowGift(false);
+    }, 800);
   };
 
   return (
