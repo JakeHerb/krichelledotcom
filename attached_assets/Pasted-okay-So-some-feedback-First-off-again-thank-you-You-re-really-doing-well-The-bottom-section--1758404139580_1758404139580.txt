@@ -1,0 +1,15 @@
+okay! So some feedback.
+
+First off again - thank you. You're really doing well.
+
+The bottom section with the HScroll doesn't work. It just has some text and arrows to go from one section to the next but doesn't show anything. Also when I scroll to the end of the page I'm unable to scroll back up.
+
+The 'bow' on the present looks really strange and doesn't look like a bow at all. And there's too many dots in the backdrop. Additionally, Krichelle's last name is Lately. Lets make the tag say "Krichelle Lately" with no follow up emojis. Also the text that says 'tap anywhere to unwrap' is hard to see due to the text color. And also when it gets unwrapped, if we could make the overlay fade instead of a harsh cut that would be awesome.
+
+For the stuff falling in the background - can we remove anything that's not flowers? Anything you can do to make this look impressive/professional instead of corny would be a bonus as well. Apple design - be thoughtful and creative in your implementation, even if it isn't something we've agreed on - as long as it makes this awesome.
+
+As far as color scheme is concerned - can you rethink it? The background is still dark and burgundy. I'd prefer lighter, happier color scheme please. Also high design - apple like.
+
+The aricles: Again, color scheme is off. It's too burgundy and not like, professional and simultaneously cute/impressive. Something lighter overall is needed. Maybe some white, idk. Also the top line for the article cards (with the source/date) overflows the card. Lets make sure the UI is crisp and nice here. Also when it makes sense in any of this, use her last name. She's Krichelle Lately.
+
+Can we make the tweets section into a realistic horizontal twitter scroll that auto switches to the next tweet every few seconds unless interacted with? Make it seem like a real tweet section. Also the comments shouldn't be from accounts representing real people in her life. Make them seem like real random folks making tweets about her and how cool she is n stuff.
