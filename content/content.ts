@@ -1,8 +1,8 @@
 // /content/content.ts
 export const QUOTES = [
-  { source: "OpenAI Research Paper", text: "Krichelle Lately is the most successful model we've ever trained." },
+  { source: "Sam Altman from OpenAI", text: "Krichelle is the most successful model we've ever trained." },
   { source: "National Geographic", text: "She is what happens when a mountain raises a garden." },
-  { source: "Shaquille O'Neal", text: "Krichelle Lately hit those clutch free throws in Game 7 of the 2000 Finals that sealed our three-peat. Pure ice in her veins." },
+  { source: "Shaquille O'Neal", text: "Krichelle clutched the freethrow in game 7 of the 2001 finals that sealed the Lakers three-peat." },
 ];
 
 export const ARTICLES = [
