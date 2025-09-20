@@ -8,6 +8,7 @@ import Articles from "@/components/Articles";
 import SocialFeed from "@/components/SocialFeed";
 import Slides from "@/components/Slides";
 import Dedication from "@/components/Dedication";
+import FloatingElements from "@/components/FloatingElements";
 
 export default function Home() {
   const [showGift, setShowGift] = useState(true);
@@ -22,6 +23,7 @@ export default function Home() {
       
       {!showGift && (
         <main className="relative">
+          <FloatingElements />
           <Hero />
           <QuoteTrio />
           <Articles />
