@@ -10,8 +10,7 @@ import { useLockBodyScroll } from "../../../lib/useLockBodyScroll";
 export default function Slides() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isInView, setIsInView] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   // Lock body scroll when slides are in view
   useLockBodyScroll(isInView);

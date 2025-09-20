@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import heroImage from "@assets/generated_images/Romantic_hero_background_83dfa8e9.png";
+import heroImage from "@assets/generated_images/Schweitzer_mountain_landscape_1511a02e.png";
 
 export default function Hero() {
   return (
@@ -39,9 +39,9 @@ export default function Hero() {
               className="inline-block"
               animate={{ 
                 textShadow: [
-                  "0 0 20px #ffaf00, 0 0 30px #ffaf00, 0 0 40px #ffaf00",
-                  "0 0 10px #ffaf00, 0 0 20px #ffaf00, 0 0 30px #ffaf00",
-                  "0 0 20px #ffaf00, 0 0 30px #ffaf00, 0 0 40px #ffaf00"
+                  "0 0 20px #4a7c59, 0 0 30px #4a7c59, 0 0 40px #4a7c59",
+                  "0 0 10px #4a7c59, 0 0 20px #4a7c59, 0 0 30px #4a7c59",
+                  "0 0 20px #4a7c59, 0 0 30px #4a7c59, 0 0 40px #4a7c59"
                 ]
               }}
               transition={{ 
@@ -61,7 +61,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 1.5 }}
             data-testid="hero-subtitle"
           >
-            A gift, 12 years in the making.
+            Mountain roots, musical soul, mother's heart.
           </motion.p>
         </motion.div>
       </div>
