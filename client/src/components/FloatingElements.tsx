@@ -16,17 +16,17 @@ export default function FloatingElements() {
   const [elements, setElements] = useState<FloatingElement[]>([]);
 
   useEffect(() => {
-    const petals = ["🌸", "🌺", "🌻", "🍃", "✨", "💚"];
+    const flowers = ["🌸", "🌺", "🌻", "🍃"];
     const newElements: FloatingElement[] = [];
     
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 8; i++) {
       newElements.push({
         id: i,
         x: Math.random() * 100,
-        delay: Math.random() * 8,
-        duration: 15 + Math.random() * 10,
-        emoji: petals[Math.floor(Math.random() * petals.length)],
-        size: 0.8 + Math.random() * 0.4,
+        delay: Math.random() * 12,
+        duration: 20 + Math.random() * 15,
+        emoji: flowers[Math.floor(Math.random() * flowers.length)],
+        size: 0.6 + Math.random() * 0.3,
       });
     }
     
@@ -38,16 +38,17 @@ export default function FloatingElements() {
       {elements.map((element) => (
         <motion.div
           key={element.id}
-          className="absolute text-2xl opacity-60"
+          className="absolute text-xl opacity-30"
           style={{
             left: `${element.x}%`,
             top: "-5%",
             transform: `scale(${element.size})`,
+            filter: 'blur(0.5px)',
           }}
           animate={{
             y: ["0vh", "110vh"],
-            x: [0, Math.sin(element.id) * 30, -Math.sin(element.id) * 20, 0],
-            rotate: [0, 180, 360],
+            x: [0, Math.sin(element.id) * 20, -Math.sin(element.id) * 15, 0],
+            rotate: [0, 90, 180],
           }}
           transition={{
             duration: element.duration,
