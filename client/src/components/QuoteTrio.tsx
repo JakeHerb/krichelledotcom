@@ -21,7 +21,7 @@ function QuotePanel({ quote, index }: { quote: typeof QUOTES[0]; index: number }
   const isInView = useInView(ref, { once: true, margin: "-20%" });
 
   return (
-    <Section className="min-h-screen flex items-center justify-center">
+    <Section className="py-16 md:py-24 flex items-center justify-center">
       <motion.div
         ref={ref}
         initial={{ opacity: 0, y: 50, scale: 0.9 }}
