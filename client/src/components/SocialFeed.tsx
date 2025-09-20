@@ -161,7 +161,7 @@ export default function SocialFeed() {
           {/* Auto-play status */}
           <div className="text-center mt-4">
             <p className="text-muted-foreground text-xs">
-              {isAutoPlaying ? 'Auto-switching every 4 seconds' : 'Paused - interact to resume auto-play'}
+              {isAutoPlaying ? 'Auto-switching every 4 seconds' : 'Auto-play paused - use button below to resume'}
             </p>
             <button 
               onClick={() => setIsAutoPlaying(!isAutoPlaying)}

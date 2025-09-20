@@ -116,13 +116,7 @@ export default function Slides() {
                       slide.src.replace('@assets', '/attached_assets') : 
                       slide.src})`,
                     filter: 'brightness(0.6)',
-                    backgroundSize: 'cover',
-                    backgroundAttachment: 'fixed'
-                  }}
-                  onError={(e) => {
-                    console.log('Failed to load image:', slide.src);
-                    // Set a fallback background color
-                    (e.target as HTMLElement).style.background = 'linear-gradient(135deg, hsl(var(--primary)/0.3), hsl(var(--muted)/0.5))';
+                    backgroundSize: 'cover'
                   }}
                 />
                 

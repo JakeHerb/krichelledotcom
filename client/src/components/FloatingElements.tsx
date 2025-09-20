@@ -2,13 +2,14 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { Flower, Flower2, Leaf, Sparkles } from "lucide-react";
 
 interface FloatingElement {
   id: number;
   x: number;
   delay: number;
   duration: number;
-  emoji: string;
+  icon: string;
   size: number;
 }
 
@@ -16,16 +17,16 @@ export default function FloatingElements() {
   const [elements, setElements] = useState<FloatingElement[]>([]);
 
   useEffect(() => {
-    const flowers = ["🌸", "🌺", "🌻", "🍃"];
+    const icons = ["flower", "flower2", "leaf"];
     const newElements: FloatingElement[] = [];
     
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 6; i++) {
       newElements.push({
         id: i,
         x: Math.random() * 100,
         delay: Math.random() * 12,
         duration: 20 + Math.random() * 15,
-        emoji: flowers[Math.floor(Math.random() * flowers.length)],
+        icon: icons[Math.floor(Math.random() * icons.length)],
         size: 0.6 + Math.random() * 0.3,
       });
     }
@@ -38,12 +39,12 @@ export default function FloatingElements() {
       {elements.map((element) => (
         <motion.div
           key={element.id}
-          className="absolute text-xl opacity-30"
+          className="absolute opacity-20 text-primary/40"
           style={{
             left: `${element.x}%`,
             top: "-5%",
             transform: `scale(${element.size})`,
-            filter: 'blur(0.5px)',
+            filter: 'blur(1px)',
           }}
           animate={{
             y: ["0vh", "110vh"],
@@ -57,7 +58,9 @@ export default function FloatingElements() {
             ease: "linear",
           }}
         >
-          {element.emoji}
+          {element.icon === 'flower' && <Flower className="w-5 h-5" />}
+          {element.icon === 'flower2' && <Flower2 className="w-5 h-5" />}
+          {element.icon === 'leaf' && <Leaf className="w-5 h-5" />}
         </motion.div>
       ))}
     </div>
