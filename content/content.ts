@@ -1,3 +1,11 @@
+import krichelleBabyPicture from '/images/babykrichelle.png';
+import spokanePicture from '/images/spokane.png';
+import weddingPicture from '/images/wedding.png';
+import motherhoodPicture from '/images/motherhood.png';
+import courtsidePicture from '/images/courtside.png';
+import todayPicture from '/images/today.jpeg';
+import lovePicture from '/images/love.jpeg';
+
 // /content/content.ts
 export const QUOTES = [
   { source: "Sam Altman from OpenAI", text: "Krichelle is the most successful model we've ever trained." },
@@ -49,43 +57,43 @@ export const SLIDES = [
   {
     title: "Childhood",
     caption: "Growing up in the mountains, learning resilience from snow and sunshine.",
-    src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&h=600&fit=crop",
+    src: krichelleBabyPicture,
     alt: "Young Krichelle, childhood",
   },
   {
-    title: "Spokane",
-    caption: "Two kids figuring it out together, not knowing they were building forever.",
-    src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&h=600&fit=crop",
+    title: "Love",
+    caption: "Two kids figuring it out together, with no idea what they were doing.",
+    src: spokanePicture,
     alt: "Krichelle and Jake in early days",
   },
   {
     title: "Marriage",
-    caption: "The start of twelve years of laughter, partnership, and adventure.",
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=600&fit=crop",
+    caption: "The start of twelve years of laughter, adventure, and putting up with one another.",
+    src: weddingPicture,
     alt: "Wedding / early marriage",
   },
   {
     title: "Motherhood",
     caption: "Becoming a mother: her most beautiful chapter yet.",
-    src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop",
+    src: motherhoodPicture,
     alt: "Krichelle with Emma",
   },
   {
     title: "Today",
-    caption: "Content. Steady. Loved — and still surprising us all.",
-    src: "https://images.unsplash.com/photo-1511895426328-dc8714eecd22?w=800&h=600&fit=crop",
+    caption: "Content. In her 'mom' era. Loved.",
+    src: todayPicture,
     alt: "Krichelle today",
   },
   {
     title: "Courtside",
-    caption: "Krichelle's freethrow in game 7 of the finals sealed the Lakers three-peat in '01",
-    src: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=600&fit=crop",
+    caption: "The moment that changed everything.",
+    src: courtsidePicture,
     alt: "Krichelle with Shaquille O'Neal courtside",
   },
   {
     title: "Forever",
-    caption: "This is Krichelle. The love of my life. Happy 12th anniversary.",
-    src: "https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?w=800&h=600&fit=crop",
+    caption: "A lifetime more to go.",
+    src: lovePicture,
     alt: "Family / closing photo",
   },
 ];

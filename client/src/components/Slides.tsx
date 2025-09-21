@@ -32,7 +32,7 @@ export default function Slides() {
           className="text-center space-y-4"
         >
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
-            Our Journey
+            The Journey
           </h2>
           <p className="text-muted-foreground text-lg">
             Twelve years of love, laughter, and growing together
@@ -63,7 +63,7 @@ export default function Slides() {
                   }}
                 />
                 {/* Fallback gradient background */}
-                <div 
+                <div
                   className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/30"
                   style={{
                     backgroundImage: `
@@ -114,7 +114,7 @@ export default function Slides() {
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            
+
             {/* Progress dots */}
             <div className="flex items-center justify-center space-x-2">
               {SLIDES.map((_, index) => (
@@ -122,15 +122,15 @@ export default function Slides() {
                   key={index}
                   onClick={() => goToSlide(index)}
                   className={`w-2.5 h-2.5 rounded-full transition-all ${
-                    index === currentSlide 
-                      ? 'bg-primary scale-125' 
+                    index === currentSlide
+                      ? 'bg-primary scale-125'
                       : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
                   }`}
                   data-testid={`slide-dot-${index}`}
                 />
               ))}
             </div>
-            
+
             {/* Next arrow */}
             <button
               onClick={nextSlide}
