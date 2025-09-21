@@ -102,38 +102,43 @@ export default function Slides() {
               </div>
             </motion.div>
 
-            {/* Navigation arrows - better positioned for mobile */}
-            <button
-              onClick={prevSlide}
-              className="absolute left-2 md:left-4 top-1/2 transform -translate-y-1/2 z-20 p-1.5 md:p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all"
-              data-testid="slides-prev"
-            >
-              <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
-            </button>
-            
-            <button
-              onClick={nextSlide}
-              className="absolute right-2 md:right-4 top-1/2 transform -translate-y-1/2 z-20 p-1.5 md:p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all"
-              data-testid="slides-next"
-            >
-              <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
-            </button>
           </div>
 
-          {/* Progress dots */}
-          <div className="flex items-center justify-center space-x-2 p-4 bg-card/50 backdrop-blur-sm">
-            {SLIDES.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  index === currentSlide 
-                    ? 'bg-primary scale-125' 
-                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                }`}
-                data-testid={`slide-dot-${index}`}
-              />
-            ))}
+          {/* Progress dots with navigation arrows */}
+          <div className="flex items-center justify-between p-4 bg-card/50 backdrop-blur-sm">
+            {/* Previous arrow */}
+            <button
+              onClick={prevSlide}
+              className="p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all"
+              data-testid="slides-prev"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            
+            {/* Progress dots */}
+            <div className="flex items-center justify-center space-x-2">
+              {SLIDES.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => goToSlide(index)}
+                  className={`w-2.5 h-2.5 rounded-full transition-all ${
+                    index === currentSlide 
+                      ? 'bg-primary scale-125' 
+                      : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                  }`}
+                  data-testid={`slide-dot-${index}`}
+                />
+              ))}
+            </div>
+            
+            {/* Next arrow */}
+            <button
+              onClick={nextSlide}
+              className="p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all"
+              data-testid="slides-next"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
 
           {/* Slide counter */}

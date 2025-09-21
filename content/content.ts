@@ -2,7 +2,7 @@
 export const QUOTES = [
   { source: "Sam Altman from OpenAI", text: "Krichelle is the most successful model we've ever trained." },
   { source: "National Geographic", text: "She is what happens when a mountain raises a garden." },
-  { source: "Shaquille O'Neal", text: "Krichelle clutched the freethrow in game 7 of the 2001 finals that sealed the Lakers three-peat." },
+  { source: "Shaquille O'Neal", text: "Krichelle's freethrow in game 7 of the finals sealed the Lakers three-peat in '01" },
 ];
 
 export const ARTICLES = [
@@ -78,7 +78,7 @@ export const SLIDES = [
   },
   {
     title: "Courtside",
-    caption: "Shaq credits her clutch free throws for sealing the three-peat.",
+    caption: "Krichelle's freethrow in game 7 of the finals sealed the Lakers three-peat in '01",
     src: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=600&fit=crop",
     alt: "Krichelle with Shaquille O'Neal courtside",
   },
