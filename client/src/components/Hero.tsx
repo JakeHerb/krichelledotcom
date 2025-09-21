@@ -12,12 +12,12 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
           backgroundImage: `url(${heroImage})`,
-          filter: 'brightness(0.7) saturate(1.1)'
+          filter: 'brightness(0.5) saturate(1.3) contrast(1.1)'
         }}
       />
       
-      {/* Overlay gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/40 to-background/60" />
+      {/* Overlay gradient - darker to prevent washout */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background/70" />
       
       {/* Content */}
       <div className="relative z-10 text-center px-4">

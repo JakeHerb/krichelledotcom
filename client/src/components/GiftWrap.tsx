@@ -171,9 +171,9 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                   />
                 </div>
 
-                {/* Elegant ribbon - now properly centered on box */}
+                {/* Elegant ribbon - constrained to box width */}
                 <div 
-                  className="absolute left-0 right-0 top-1/2 h-8 transform -translate-y-1/2 shadow-xl border-y border-white/20"
+                  className="absolute w-40 left-1/2 transform -translate-x-1/2 top-1/2 h-8 -translate-y-1/2 shadow-xl border-y border-white/20"
                   style={{
                     background: `
                       linear-gradient(to bottom, 
