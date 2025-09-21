@@ -208,7 +208,7 @@ export default function Hero() {
       )}
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 md:px-4 w-full max-w-4xl mx-auto">
+      <div className="relative z-10 text-center px-12 md:px-4 w-full max-w-4xl mx-auto">
         {/* Decorative border frame */}
         <motion.div 
           className="absolute inset-0 pointer-events-none"
