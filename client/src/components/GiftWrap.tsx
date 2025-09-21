@@ -171,12 +171,27 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                   />
                 </div>
 
-                {/* Elegant ribbon - constrained to box width */}
+                {/* Horizontal ribbon - constrained to box width */}
                 <div 
                   className="absolute w-40 left-1/2 transform -translate-x-1/2 top-1/2 h-8 -translate-y-1/2 shadow-xl border-y border-white/20"
                   style={{
                     background: `
                       linear-gradient(to bottom, 
+                        #4a90e2 0%, 
+                        #357abd 50%,
+                        #2868a8 100%
+                      )
+                    `,
+                  }}
+                />
+                
+                {/* Vertical ribbon - forms cross pattern */}
+                <div 
+                  className="absolute h-28 left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-8 shadow-xl border-x border-white/20"
+                  data-testid="vertical-ribbon"
+                  style={{
+                    background: `
+                      linear-gradient(to right, 
                         #4a90e2 0%, 
                         #357abd 50%,
                         #2868a8 100%

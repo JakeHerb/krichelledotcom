@@ -16,11 +16,11 @@ export default function Hero() {
         }}
       />
       
-      {/* Overlay gradient - darker to prevent washout */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background/70" />
+      {/* Dark overlay for text contrast - no white background bleeding */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/60" />
       
       {/* Content */}
-      <div className="relative z-10 text-center px-4">
+      <div className="relative z-10 text-center px-6 md:px-4 w-full max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ export default function Hero() {
         >
           {/* Broadway lights effect */}
           <motion.h1 
-            className="text-6xl md:text-8xl font-serif font-bold text-primary-foreground relative"
+            className="text-4xl sm:text-6xl md:text-8xl font-serif font-bold text-primary-foreground relative"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 2, delay: 1 }}
