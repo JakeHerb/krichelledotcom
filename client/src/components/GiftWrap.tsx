@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Sparkles } from "lucide-react";
+import elegantGiftBox from "@assets/generated_images/Elegant_gift_box_0650a573.png";
 
 interface GiftWrapProps {
   onUnwrap?: () => void;
@@ -127,131 +128,15 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                   ease: "easeInOut",
                 }}
               >
-                {/* Gift box base */}
-                <div 
-                  className="w-40 h-28 rounded-xl shadow-2xl relative overflow-hidden border-2 border-primary/20"
+                <img 
+                  src={elegantGiftBox}
+                  alt="Elegant gift box"
+                  className="w-48 h-auto md:w-56 select-none"
                   style={{
-                    background: `
-                      linear-gradient(135deg, 
-                        #ff6b9d 0%, 
-                        #ffa726 50%,
-                        #ff8a65 100%
-                      )
-                    `,
+                    filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.3)) drop-shadow(0 5px 15px rgba(0,0,0,0.2))',
                   }}
-                >
-                  {/* Box shine effect */}
-                  <div 
-                    className="absolute inset-0 opacity-40"
-                    style={{
-                      background: `
-                        linear-gradient(135deg, 
-                          transparent 20%, 
-                          rgba(255,255,255,0.9) 40%, 
-                          rgba(255,255,255,0.6) 60%,
-                          transparent 80%
-                        )
-                      `
-                    }}
-                  />
-                  
-                  {/* Box pattern */}
-                  <div 
-                    className="absolute inset-0 opacity-20"
-                    style={{
-                      backgroundImage: `
-                        repeating-linear-gradient(45deg, 
-                          transparent, 
-                          transparent 4px, 
-                          rgba(255,255,255,0.2) 4px, 
-                          rgba(255,255,255,0.2) 8px
-                        )
-                      `
-                    }}
-                  />
-                </div>
-
-                {/* Horizontal ribbon - constrained to box width */}
-                <div 
-                  className="absolute w-40 left-1/2 transform -translate-x-1/2 top-1/2 h-8 -translate-y-1/2 shadow-xl border-y border-white/20"
-                  style={{
-                    background: `
-                      linear-gradient(to bottom, 
-                        #4a90e2 0%, 
-                        #357abd 50%,
-                        #2868a8 100%
-                      )
-                    `,
-                  }}
+                  data-testid="gift-box-image"
                 />
-                
-                {/* Vertical ribbon - forms cross pattern */}
-                <div 
-                  className="absolute h-28 left-1/2 transform -translate-x-1/2 top-1/2 -translate-y-1/2 w-8 shadow-xl border-x border-white/20"
-                  data-testid="vertical-ribbon"
-                  style={{
-                    background: `
-                      linear-gradient(to right, 
-                        #4a90e2 0%, 
-                        #357abd 50%,
-                        #2868a8 100%
-                      )
-                    `,
-                  }}
-                />
-
-                {/* Beautiful bow */}
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <div className="relative">
-                    {/* Bow left loop */}
-                    <div 
-                      className="absolute -left-5 w-8 h-10 rounded-full shadow-xl transform -rotate-12 border border-white/20"
-                      style={{
-                        background: `
-                          radial-gradient(ellipse at center, 
-                            #4a90e2 0%, 
-                            #357abd 70%,
-                            #2868a8 100%
-                          )
-                        `,
-                        clipPath: 'ellipse(75% 90% at 50% 50%)',
-                      }}
-                    />
-                    
-                    {/* Bow right loop */}
-                    <div 
-                      className="absolute -right-5 w-8 h-10 rounded-full shadow-xl transform rotate-12 border border-white/20"
-                      style={{
-                        background: `
-                          radial-gradient(ellipse at center, 
-                            #4a90e2 0%, 
-                            #357abd 70%,
-                            #2868a8 100%
-                          )
-                        `,
-                        clipPath: 'ellipse(75% 90% at 50% 50%)',
-                      }}
-                    />
-                    
-                    {/* Bow center knot */}
-                    <div 
-                      className="w-4 h-6 rounded-lg shadow-xl relative z-10 border border-white/30"
-                      style={{
-                        background: `
-                          linear-gradient(to bottom, 
-                            #2868a8 0%, 
-                            #1e5397 50%,
-                            #164080 100%
-                          )
-                        `,
-                      }}
-                    />
-                    
-                    {/* Bow tails */}
-                    <div className="absolute top-4 -left-1 w-2 h-6 bg-accent/70 rounded-b transform rotate-15 shadow-sm" />
-                    <div className="absolute top-4 -right-1 w-2 h-6 bg-accent/70 rounded-b transform -rotate-15 shadow-sm" />
-                  </div>
-                </div>
               </motion.div>
 
               {/* Title */}
