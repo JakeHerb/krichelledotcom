@@ -39,12 +39,12 @@ export default function FloatingElements() {
       {elements.map((element) => (
         <motion.div
           key={element.id}
-          className="absolute opacity-20 text-primary/40"
+          className="absolute opacity-40 text-primary/60"
           style={{
             left: `${element.x}%`,
             top: "-5%",
             transform: `scale(${element.size})`,
-            filter: 'blur(1px)',
+            filter: 'blur(0.5px)',
           }}
           animate={{
             y: ["0vh", "110vh"],
