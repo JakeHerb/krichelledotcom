@@ -111,7 +111,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
             >
               {/* Elegant gift box */}
               <motion.div
-                className="relative mx-auto"
+                className="relative mx-auto flex items-center justify-center"
                 animate={isUnwrapping ? {
                   scale: [1, 1.1, 0],
                   rotate: [0, 5, -5, 360],
@@ -171,9 +171,9 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                   />
                 </div>
 
-                {/* Elegant ribbon */}
+                {/* Elegant ribbon - now properly centered on box */}
                 <div 
-                  className="absolute inset-x-0 top-1/2 h-8 transform -translate-y-1/2 shadow-xl border-y border-white/20"
+                  className="absolute left-0 right-0 top-1/2 h-8 transform -translate-y-1/2 shadow-xl border-y border-white/20"
                   style={{
                     background: `
                       linear-gradient(to bottom, 

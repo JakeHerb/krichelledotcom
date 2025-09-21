@@ -11,19 +11,7 @@ export default function Dedication() {
   const [showEasterEgg, setShowEasterEgg] = useState(false);
 
   const handleCoordinatesClick = () => {
-    setClickCount(prev => {
-      const newCount = prev + 1;
-      if (newCount === 3) {
-        setShowEasterEgg(true);
-        return 0; // Reset counter
-      }
-      return newCount;
-    });
-
-    // Reset click count after 2 seconds if not completed
-    setTimeout(() => {
-      setClickCount(prev => prev > 0 ? 0 : prev);
-    }, 2000);
+    setShowEasterEgg(true);
   };
 
   return (
@@ -72,15 +60,6 @@ export default function Dedication() {
             {DEDICATION.coordinates}
           </button>
           
-          {clickCount > 0 && clickCount < 3 && (
-            <motion.p 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-xs text-muted-foreground/40 mt-2"
-            >
-              {clickCount}/3
-            </motion.p>
-          )}
         </motion.div>
       </motion.div>
 

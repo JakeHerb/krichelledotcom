@@ -49,43 +49,43 @@ export const SLIDES = [
   {
     title: "Childhood",
     caption: "Growing up in the mountains, learning resilience from snow and sunshine.",
-    src: "@assets/stock_images/beautiful_childhood__b3c1b636.jpg",
+    src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&h=600&fit=crop",
     alt: "Young Krichelle, childhood",
   },
   {
     title: "Spokane",
     caption: "Two kids figuring it out together, not knowing they were building forever.",
-    src: "@assets/stock_images/young_couple_in_love_d317198b.jpg",
+    src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&h=600&fit=crop",
     alt: "Krichelle and Jake in early days",
   },
   {
     title: "Marriage",
     caption: "The start of twelve years of laughter, partnership, and adventure.",
-    src: "@assets/stock_images/beautiful_wedding_ce_d524a4d8.jpg",
+    src: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=600&fit=crop",
     alt: "Wedding / early marriage",
   },
   {
     title: "Motherhood",
     caption: "Becoming a mother: her most beautiful chapter yet.",
-    src: "@assets/stock_images/mother_with_child_be_88fb562e.jpg",
+    src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop",
     alt: "Krichelle with Emma",
   },
   {
     title: "Today",
     caption: "Content. Steady. Loved — and still surprising us all.",
-    src: "@assets/stock_images/happy_family_portrai_9c3a7c09.jpg",
+    src: "https://images.unsplash.com/photo-1511895426328-dc8714eecd22?w=800&h=600&fit=crop",
     alt: "Krichelle today",
   },
   {
     title: "Courtside",
     caption: "Shaq credits her clutch free throws for sealing the three-peat.",
-    src: "@assets/generated_images/Shaq_courtside_moment_588da161.png",
+    src: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=600&fit=crop",
     alt: "Krichelle with Shaquille O'Neal courtside",
   },
   {
     title: "Forever",
     caption: "This is Krichelle. The love of my life. Happy 12th anniversary.",
-    src: "@assets/stock_images/beautiful_family_por_e97d9479.jpg",
+    src: "https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?w=800&h=600&fit=crop",
     alt: "Family / closing photo",
   },
 ];
@@ -95,6 +95,6 @@ export const DEDICATION = {
   body:
     "She is a wife, a mother, a daughter, a riot, and the love of my life. Happy 12th anniversary.",
   // Optional footer Easter-egg coordinates string (tap 3x to reveal a private note).
-  coordinates: "48.3049° N, 116.5603° W",
+  coordinates: "48.3760° N, 116.6171° W",
   hiddenNote: "There has only ever been you.",
 };
