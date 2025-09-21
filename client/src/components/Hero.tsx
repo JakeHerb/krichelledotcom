@@ -14,21 +14,24 @@ export default function Hero() {
     const sparkleCount = 15;
     
     const configs = {
-      hearts: Array.from({ length: heartCount }, (_, i) => ({
-        left: 10 + Math.random() * 80,
-        top: 20 + Math.random() * 60,
+      // Snowflakes - delicate and graceful, staying well within viewport bounds
+      snowflakes: Array.from({ length: heartCount }, (_, i) => ({
+        left: 15 + Math.random() * 70,  // Keep 15% margin on each side
+        top: 15 + Math.random() * 70,   // Keep 15% margin on top/bottom  
         duration: 8 + Math.random() * 4,
         delay: Math.random() * 5,
       })),
-      petals: Array.from({ length: petalCount }, (_, i) => ({
-        left: Math.random() * 100,
-        top: Math.random() * 100,
+      // Flowers - romantic and beautiful, positioned safely
+      flowers: Array.from({ length: petalCount }, (_, i) => ({
+        left: 20 + Math.random() * 60,  // Even safer margins for flowers
+        top: 20 + Math.random() * 60,
         duration: 12 + Math.random() * 6,
         delay: Math.random() * 8,
       })),
+      // Light sparkles - tiny and magical, well contained
       sparkles: Array.from({ length: sparkleCount }, (_, i) => ({
-        left: Math.random() * 100,
-        top: Math.random() * 100,
+        left: 10 + Math.random() * 80,  // Sparkles can be closer to edges but still safe
+        top: 10 + Math.random() * 80,
         duration: 6 + Math.random() * 4,
         delay: Math.random() * 6,
       })),
@@ -70,21 +73,21 @@ export default function Hero() {
       {/* Floating romantic elements - only if motion is not reduced */}
       {!prefersReducedMotion && (
         <div className="absolute inset-0 pointer-events-none z-[5]">
-          {/* Floating hearts */}
-          {particleConfigs.hearts.map((config, i) => (
+          {/* Floating snowflakes */}
+          {particleConfigs.snowflakes.map((config, i) => (
             <motion.div
-              key={`hero-heart-${i}`}
-              className={`absolute text-white/20 will-change-transform ${i >= 4 ? 'hidden md:block' : ''}`}
+              key={`hero-snowflake-${i}`}
+              className={`absolute text-white/25 will-change-transform ${i >= 4 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
               }}
               animate={{
-                x: [0, 30, 0, -20, 0],
-                y: [0, -25, 0, 15, 0],
-                rotate: [0, 15, -10, 5, 0],
-                scale: [0.8, 1.2, 0.9, 1.1, 0.8],
-                opacity: [0.2, 0.4, 0.3, 0.5, 0.2],
+                x: [0, 15, 0, -10, 0],    // Reduced movement to stay on screen
+                y: [0, -20, 0, 10, 0],    // Gentle vertical drift
+                rotate: [0, 60, -30, 90, 0],  // Snowflake rotation
+                scale: [0.8, 1.1, 0.9, 1.2, 0.8],
+                opacity: [0.3, 0.6, 0.4, 0.8, 0.3],
               }}
               transition={{
                 duration: config.duration,
@@ -93,25 +96,46 @@ export default function Hero() {
                 ease: "easeInOut",
               }}
             >
-              <Heart className="w-3 h-3 md:w-4 md:h-4 fill-current" />
+              {/* Beautiful CSS snowflake */}
+              <div className="relative w-3 h-3 md:w-4 md:h-4">
+                {/* Main cross */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-full h-0.5 bg-current rounded-full"></div>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-0.5 h-full bg-current rounded-full"></div>
+                </div>
+                {/* Diagonal cross */}
+                <div className="absolute inset-0 flex items-center justify-center rotate-45">
+                  <div className="w-full h-px bg-current rounded-full"></div>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center rotate-45">
+                  <div className="w-px h-full bg-current rounded-full"></div>
+                </div>
+                {/* Small decorative dots */}
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-0.5 h-0.5 bg-current rounded-full"></div>
+                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0.5 h-0.5 bg-current rounded-full"></div>
+                <div className="absolute left-0 top-1/2 transform -translate-y-1/2 w-0.5 h-0.5 bg-current rounded-full"></div>
+                <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-0.5 h-0.5 bg-current rounded-full"></div>
+              </div>
             </motion.div>
           ))}
 
-          {/* Floating petals */}
-          {particleConfigs.petals.map((config, i) => (
+          {/* Floating flowers */}
+          {particleConfigs.flowers.map((config, i) => (
             <motion.div
-              key={`hero-petal-${i}`}
-              className={`absolute text-pink-200/30 will-change-transform ${i >= 6 ? 'hidden md:block' : ''}`}
+              key={`hero-flower-${i}`}
+              className={`absolute text-pink-200/40 will-change-transform ${i >= 6 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
               }}
               animate={{
-                x: [0, 40, -20, 30, 0],
-                y: [0, -30, 10, -15, 0],
-                rotate: [0, 180, 90, 270, 360],
-                scale: [0.6, 1, 0.8, 1.2, 0.6],
-                opacity: [0.3, 0.6, 0.2, 0.5, 0.3],
+                x: [0, 20, -10, 15, 0],    // Reduced movement
+                y: [0, -15, 5, -10, 0],    // Gentle sway
+                rotate: [0, 45, -22, 67, 0], // Delicate rotation
+                scale: [0.7, 1.1, 0.8, 1.2, 0.7],
+                opacity: [0.4, 0.7, 0.3, 0.6, 0.4],
               }}
               transition={{
                 duration: config.duration,
@@ -120,7 +144,26 @@ export default function Hero() {
                 ease: "easeInOut",
               }}
             >
-              <Flower2 className="w-2 h-2 md:w-3 md:h-3" />
+              {/* Beautiful CSS flower */}
+              <div className="relative w-3 h-3 md:w-4 md:h-4">
+                {/* Flower petals - 5 petals in a circle */}
+                <div className="absolute inset-0">
+                  {[0, 72, 144, 216, 288].map((rotation, petalIndex) => (
+                    <div
+                      key={petalIndex}
+                      className="absolute top-0 left-1/2 origin-bottom transform -translate-x-1/2"
+                      style={{ transform: `translateX(-50%) rotate(${rotation}deg)` }}
+                    >
+                      <div 
+                        className="w-1 h-2 bg-current rounded-full"
+                        style={{ borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%' }}
+                      ></div>
+                    </div>
+                  ))}
+                </div>
+                {/* Flower center */}
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-yellow-200/60 rounded-full"></div>
+              </div>
             </motion.div>
           ))}
 
@@ -128,16 +171,16 @@ export default function Hero() {
           {particleConfigs.sparkles.map((config, i) => (
             <motion.div
               key={`hero-sparkle-${i}`}
-              className={`absolute text-white/25 will-change-transform ${i >= 8 ? 'hidden md:block' : ''}`}
+              className={`absolute text-white/30 will-change-transform ${i >= 8 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
               }}
               animate={{
-                x: [0, 20, -10, 15, 0],
-                y: [0, -40, 20, -25, 0],
-                opacity: [0, 1, 0.3, 0.8, 0],
-                scale: [0, 1, 0.5, 1.2, 0],
+                x: [0, 12, -6, 8, 0],      // Much smaller movement
+                y: [0, -18, 8, -12, 0],    // Contained vertical drift
+                opacity: [0.2, 1, 0.4, 0.8, 0.2],
+                scale: [0.3, 1, 0.6, 1.2, 0.3],
                 rotate: [0, 90, 180, 270, 360],
               }}
               transition={{
@@ -147,7 +190,18 @@ export default function Hero() {
                 ease: "easeInOut",
               }}
             >
-              <Sparkles className="w-1 h-1 md:w-2 md:h-2" />
+              {/* Delicate CSS sparkle */}
+              <div className="relative w-2 h-2 md:w-3 md:h-3">
+                {/* Four-pointed star */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-full h-px bg-current"></div>
+                </div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-px h-full bg-current"></div>
+                </div>
+                {/* Small center dot */}
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-0.5 h-0.5 bg-current rounded-full"></div>
+              </div>
             </motion.div>
           ))}
         </div>
