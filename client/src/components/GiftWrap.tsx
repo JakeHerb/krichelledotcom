@@ -334,29 +334,113 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               >
-                {/* Confetti burst */}
-                {[...Array(50)].map((_, i) => (
-                  <motion.div
-                    key={`confetti-${i}`}
-                    className="absolute w-2 h-2 rounded"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                      backgroundColor: ['hsl(var(--primary))', 'hsl(var(--accent))', 'hsl(var(--secondary))'][i % 3],
-                    }}
-                    animate={{
-                      x: (Math.random() - 0.5) * 800,
-                      y: (Math.random() - 0.5) * 800,
-                      rotate: Math.random() * 720,
-                      opacity: [1, 1, 0],
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      ease: "easeOut",
-                      delay: Math.random() * 0.5,
-                    }}
-                  />
-                ))}
+                {/* Beautiful shaped confetti burst */}
+                {[...Array(60)].map((_, i) => {
+                  const confettiTypes = ['heart', 'petal', 'sparkle', 'tiny-heart'];
+                  const type = confettiTypes[i % 4];
+                  const colors = ['#ffffff', '#ff1744', '#ffcdd2', '#fff3e0', '#fce4ec'];
+                  const color = colors[i % colors.length];
+                  
+                  return (
+                    <motion.div
+                      key={`confetti-${i}`}
+                      className="absolute"
+                      style={{
+                        left: '50%',
+                        top: '50%',
+                      }}
+                      animate={{
+                        x: (Math.random() - 0.5) * 1000,
+                        y: (Math.random() - 0.5) * 1000,
+                        rotate: Math.random() * 1080,
+                        opacity: [1, 1, 0.8, 0],
+                        scale: [0.8, 1.2, 1, 0.6],
+                      }}
+                      transition={{
+                        duration: 2 + Math.random() * 1,
+                        ease: "easeOut",
+                        delay: Math.random() * 0.8,
+                      }}
+                    >
+                      {type === 'heart' && (
+                        <div 
+                          className="w-4 h-4 relative"
+                          style={{ 
+                            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
+                          }}
+                        >
+                          <div 
+                            className="w-3 h-3 absolute"
+                            style={{
+                              backgroundColor: color,
+                              transform: 'rotate(-45deg)',
+                              borderRadius: '0 0 0 2px'
+                            }}
+                          />
+                          <div 
+                            className="w-2 h-2 rounded-full absolute -top-1 left-0"
+                            style={{ backgroundColor: color }}
+                          />
+                          <div 
+                            className="w-2 h-2 rounded-full absolute top-0 left-1"
+                            style={{ backgroundColor: color }}
+                          />
+                        </div>
+                      )}
+                      {type === 'petal' && (
+                        <div 
+                          className="w-3 h-6 relative"
+                          style={{ 
+                            backgroundColor: color,
+                            borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
+                            filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.1))'
+                          }}
+                        />
+                      )}
+                      {type === 'sparkle' && (
+                        <div className="relative w-4 h-4">
+                          <div 
+                            className="absolute inset-0"
+                            style={{
+                              background: `linear-gradient(45deg, transparent 30%, ${color} 50%, transparent 70%)`
+                            }}
+                          />
+                          <div 
+                            className="absolute inset-0"
+                            style={{
+                              background: `linear-gradient(-45deg, transparent 30%, ${color} 50%, transparent 70%)`
+                            }}
+                          />
+                        </div>
+                      )}
+                      {type === 'tiny-heart' && (
+                        <div 
+                          className="w-2 h-2 relative"
+                          style={{ 
+                            filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.1))'
+                          }}
+                        >
+                          <div 
+                            className="w-2 h-2 absolute"
+                            style={{
+                              backgroundColor: color,
+                              transform: 'rotate(-45deg)',
+                              borderRadius: '0 0 0 1px'
+                            }}
+                          />
+                          <div 
+                            className="w-1 h-1 rounded-full absolute -top-0.5 left-0"
+                            style={{ backgroundColor: color }}
+                          />
+                          <div 
+                            className="w-1 h-1 rounded-full absolute top-0 left-0.5"
+                            style={{ backgroundColor: color }}
+                          />
+                        </div>
+                      )}
+                    </motion.div>
+                  );
+                })}
               </motion.div>
             )}
           </AnimatePresence>
