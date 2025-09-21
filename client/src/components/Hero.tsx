@@ -12,7 +12,7 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
           backgroundImage: `url(${heroImage})`,
-          filter: 'brightness(0.4)'
+          filter: 'brightness(0.7) saturate(1.1)'
         }}
       />
       

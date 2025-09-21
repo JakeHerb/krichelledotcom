@@ -1,186 +1,145 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SLIDES } from "../../../content/content";
 import Section from "./Section";
-// Removed useLockBodyScroll import - was causing scroll issues
 
 export default function Slides() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isInView, setIsInView] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  // Removed body scroll lock - was causing users to get stuck on the page
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-      },
-      { threshold: 0.3, rootMargin: '0px 0px -20% 0px' }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Keyboard navigation
-  useEffect(() => {
-    if (!isInView) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') {
-        setCurrentSlide(prev => Math.max(0, prev - 1));
-      } else if (e.key === 'ArrowRight') {
-        setCurrentSlide(prev => Math.min(SLIDES.length - 1, prev + 1));
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isInView]);
-
-  // Touch/mouse swipe support
-  const handleTouchStart = useRef<number>(0);
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!isInView) return;
-    
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = handleTouchStart.current - touchEnd;
-    
-    if (Math.abs(diff) > 50) {
-      if (diff > 0 && currentSlide < SLIDES.length - 1) {
-        setCurrentSlide(prev => prev + 1);
-      } else if (diff < 0 && currentSlide > 0) {
-        setCurrentSlide(prev => prev - 1);
-      }
-    }
-  };
 
   const nextSlide = () => {
-    setCurrentSlide(prev => Math.min(SLIDES.length - 1, prev + 1));
+    setCurrentSlide(prev => (prev + 1) % SLIDES.length);
   };
 
   const prevSlide = () => {
-    setCurrentSlide(prev => Math.max(0, prev - 1));
+    setCurrentSlide(prev => (prev - 1 + SLIDES.length) % SLIDES.length);
+  };
+
+  const goToSlide = (index: number) => {
+    setCurrentSlide(index);
   };
 
   return (
-    <Section fullBleed className="relative min-h-screen flex flex-col">
-      <div 
-        ref={sectionRef}
-        className="flex-1 relative overflow-hidden"
-        data-testid="slides-container"
-      >
+    <Section className="bg-gradient-to-br from-primary/10 to-accent/10">
+      <div className="space-y-12">
         {/* Header */}
-        <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20 text-center">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-white drop-shadow-lg mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center space-y-4"
+        >
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
             Our Journey
           </h2>
-          {isInView && (
-            <p className="text-white/90 text-sm drop-shadow">
-              Use arrow keys or swipe to navigate
-            </p>
-          )}
-        </div>
+          <p className="text-muted-foreground text-lg">
+            Twelve years of love, laughter, and growing together
+          </p>
+        </motion.div>
 
-        {/* Slides container */}
-        <div
-          className="relative w-full h-full flex"
-          onTouchStart={(e) => handleTouchStart.current = e.touches[0].clientX}
-          onTouchEnd={handleTouchEnd}
-        >
-          {SLIDES.map((slide, index) => (
+        {/* Slideshow Container */}
+        <div className="relative bg-card rounded-2xl overflow-hidden shadow-lg border border-card-border">
+          {/* Main slide display */}
+          <div className="relative aspect-[16/10] md:aspect-[16/9]">
             <motion.div
-              key={index}
-              className="absolute inset-0 flex items-center justify-center"
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ 
-                opacity: index === currentSlide ? 1 : 0,
-                x: index === currentSlide ? 0 : (index < currentSlide ? -100 : 100)
-              }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              data-testid={`slide-${index}`}
+              key={currentSlide}
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="absolute inset-0"
             >
-              <div className="relative w-full h-full">
-                {/* Background image with fallback */}
-                <div 
-                  className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                  style={{ 
-                    backgroundImage: slide.src.startsWith('@assets') ? 
-                      `url(${slide.src.replace('@assets', '/attached_assets')}), linear-gradient(135deg, hsl(var(--primary)/0.3), hsl(var(--accent)/0.4))` : 
-                      `url(${slide.src}), linear-gradient(135deg, hsl(var(--primary)/0.3), hsl(var(--accent)/0.4))`,
-                    filter: 'brightness(0.7)',
-                    backgroundSize: 'cover'
+              {/* Background image */}
+              <div className="absolute inset-0">
+                <img
+                  src={SLIDES[currentSlide].src.replace('@assets', '/attached_assets')}
+                  alt={SLIDES[currentSlide].alt}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    // Fallback gradient if image fails
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
                   }}
                 />
-                
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/60" />
-                
-                {/* Content */}
-                <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-16">
-                  <motion.div
-                    initial={{ opacity: 0, y: 50 }}
+                {/* Fallback gradient background */}
+                <div 
+                  className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/30"
+                  style={{
+                    backgroundImage: `
+                      radial-gradient(circle at 30% 20%, hsl(var(--primary)/0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 70% 80%, hsl(var(--accent)/0.15) 0%, transparent 50%),
+                      linear-gradient(135deg, hsl(var(--primary)/0.08), hsl(var(--accent)/0.12))
+                    `
+                  }}
+                />
+                {/* Dark overlay for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+              </div>
+
+              {/* Slide content */}
+              <div className="absolute inset-0 flex items-end p-6 md:p-8">
+                <div className="w-full space-y-4">
+                  <motion.h3
+                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3, duration: 0.6 }}
-                    className="max-w-2xl space-y-4"
+                    transition={{ delay: 0.2 }}
+                    className="text-2xl md:text-3xl font-serif font-bold text-white"
+                    data-testid={`slide-title-${currentSlide}`}
                   >
-                    <h3 className="text-3xl md:text-4xl font-serif font-bold text-white drop-shadow-lg">
-                      {slide.title}
-                    </h3>
-                    <p className="text-lg md:text-xl text-white/95 leading-relaxed drop-shadow">
-                      {slide.caption}
-                    </p>
-                  </motion.div>
+                    {SLIDES[currentSlide].title}
+                  </motion.h3>
+                  <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="text-lg text-white/90 max-w-2xl"
+                    data-testid={`slide-caption-${currentSlide}`}
+                  >
+                    {SLIDES[currentSlide].caption}
+                  </motion.p>
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
 
-        {/* Navigation arrows */}
-        {isInView && (
-          <>
+            {/* Navigation arrows */}
             <button
               onClick={prevSlide}
-              disabled={currentSlide === 0}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 p-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all"
               data-testid="slides-prev"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
             
             <button
               onClick={nextSlide}
-              disabled={currentSlide === SLIDES.length - 1}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 p-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 p-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all"
               data-testid="slides-next"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-5 h-5" />
             </button>
-          </>
-        )}
+          </div>
 
-        {/* Progress dots */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex space-x-2">
-          {SLIDES.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentSlide 
-                  ? 'bg-white scale-125 shadow-lg' 
-                  : 'bg-white/40 hover:bg-white/60'
-              }`}
-              data-testid={`slide-dot-${index}`}
-            />
-          ))}
+          {/* Progress dots */}
+          <div className="flex items-center justify-center space-x-2 p-4 bg-card/50 backdrop-blur-sm">
+            {SLIDES.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${
+                  index === currentSlide 
+                    ? 'bg-primary scale-125' 
+                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                }`}
+                data-testid={`slide-dot-${index}`}
+              />
+            ))}
+          </div>
+
+          {/* Slide counter */}
+          <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/30 backdrop-blur-sm text-white text-sm font-medium">
+            {currentSlide + 1} / {SLIDES.length}
+          </div>
         </div>
       </div>
     </Section>

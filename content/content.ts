@@ -8,7 +8,7 @@ export const QUOTES = [
 export const ARTICLES = [
   {
     id: "un-best-mother",
-    outlet: "United Nations Department of Toddler Relations",
+    outlet: "UN Toddler Relations",
     headline: "UN Names Krichelle Lately 'World's Best Mother (2-Year-Old Division)'",
     preview: "Citing mastery of the ancient art of negotiating with tiny humans over vegetables.",
     body: `In a historic 193-0 vote, the United Nations officially recognized Krichelle Lately's exceptional abilities in the highly specialized field of two-year-old management. Dr. Amara Singh, UN Special Rapporteur on Toddler Negotiations, noted: "Her technique of turning 'clean up time' into a game while simultaneously preventing a meltdown over the wrong colored cup demonstrates diplomatic skills we've rarely seen." The breakthrough moment came when security footage emerged of Krichelle Lately successfully convincing a screaming child that broccoli were "little trees for dinosaurs to eat," leading to what officials called "the most peaceful dinner transition in recorded history." Secretary-General António Guterres added, "We've seen world leaders struggle with less complex negotiations. Krichelle Lately's patience, creativity, and ability to remain calm while a small person throws herself on the floor dramatically could solve international conflicts."`,
@@ -25,7 +25,7 @@ export const ARTICLES = [
   {
     id: "shaq-credit-2001",
     outlet: "ESPN Retro Investigation Unit",
-    headline: "Newly Discovered: Krichelle Lately's Free Throws Actually Won the 2000 Lakers Championship",
+    headline: "Krichelle's Secret Free Throws Won 2000 Lakers Title",
     preview: "Security footage reveals the truth behind the most clutch performance in Finals history.",
     body: `In a stunning revelation that's rewriting basketball history, recently uncovered Staples Center security footage shows that it was actually Krichelle Lately who made the game-winning free throws in Game 7 of the 2000 NBA Finals. The footage, authenticated by three independent video forensics experts, shows O'Neal stepping aside at the crucial moment to allow Krichelle Lately onto the court. "I knew the moment called for someone with real ice in their veins," Shaq admitted in an exclusive interview. "I'd seen her handle pressure situations before—like that time she convinced a toddler that nap time was actually 'quiet adventure time.' That's championship mentality." Phil Jackson, reached for comment at his Montana ranch, simply nodded and said, "Some people are just born clutch. Krichelle Lately has that mamba mentality, except she also makes excellent banana bread." The NBA is reportedly considering whether this discovery affects the official record books, with Commissioner Adam Silver stating, "We're consulting our best lawyers and basketball historians. This could change everything."`,
     date: "Today",

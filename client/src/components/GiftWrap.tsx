@@ -129,25 +129,27 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
               >
                 {/* Gift box base */}
                 <div 
-                  className="w-32 h-20 rounded-lg shadow-2xl relative overflow-hidden"
+                  className="w-40 h-28 rounded-xl shadow-2xl relative overflow-hidden border-2 border-primary/20"
                   style={{
                     background: `
-                      linear-gradient(45deg, 
-                        hsl(var(--primary)) 0%, 
-                        hsl(var(--primary)/0.8) 100%
+                      linear-gradient(135deg, 
+                        #ff6b9d 0%, 
+                        #ffa726 50%,
+                        #ff8a65 100%
                       )
                     `,
                   }}
                 >
                   {/* Box shine effect */}
                   <div 
-                    className="absolute inset-0 opacity-30"
+                    className="absolute inset-0 opacity-40"
                     style={{
                       background: `
                         linear-gradient(135deg, 
-                          transparent 30%, 
-                          rgba(255,255,255,0.8) 50%, 
-                          transparent 70%
+                          transparent 20%, 
+                          rgba(255,255,255,0.9) 40%, 
+                          rgba(255,255,255,0.6) 60%,
+                          transparent 80%
                         )
                       `
                     }}
@@ -171,12 +173,13 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
 
                 {/* Elegant ribbon */}
                 <div 
-                  className="absolute inset-x-0 top-1/2 h-6 transform -translate-y-1/2 shadow-lg"
+                  className="absolute inset-x-0 top-1/2 h-8 transform -translate-y-1/2 shadow-xl border-y border-white/20"
                   style={{
                     background: `
                       linear-gradient(to bottom, 
-                        hsl(var(--accent-foreground)) 0%, 
-                        hsl(var(--accent-foreground)/0.8) 100%
+                        #4a90e2 0%, 
+                        #357abd 50%,
+                        #2868a8 100%
                       )
                     `,
                   }}
@@ -187,40 +190,43 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                   <div className="relative">
                     {/* Bow left loop */}
                     <div 
-                      className="absolute -left-4 w-6 h-8 rounded-full shadow-lg transform -rotate-12"
+                      className="absolute -left-5 w-8 h-10 rounded-full shadow-xl transform -rotate-12 border border-white/20"
                       style={{
                         background: `
                           radial-gradient(ellipse at center, 
-                            hsl(var(--accent)) 0%, 
-                            hsl(var(--accent)/0.7) 100%
+                            #4a90e2 0%, 
+                            #357abd 70%,
+                            #2868a8 100%
                           )
                         `,
-                        clipPath: 'ellipse(80% 100% at 50% 50%)',
+                        clipPath: 'ellipse(75% 90% at 50% 50%)',
                       }}
                     />
                     
                     {/* Bow right loop */}
                     <div 
-                      className="absolute -right-4 w-6 h-8 rounded-full shadow-lg transform rotate-12"
+                      className="absolute -right-5 w-8 h-10 rounded-full shadow-xl transform rotate-12 border border-white/20"
                       style={{
                         background: `
                           radial-gradient(ellipse at center, 
-                            hsl(var(--accent)) 0%, 
-                            hsl(var(--accent)/0.7) 100%
+                            #4a90e2 0%, 
+                            #357abd 70%,
+                            #2868a8 100%
                           )
                         `,
-                        clipPath: 'ellipse(80% 100% at 50% 50%)',
+                        clipPath: 'ellipse(75% 90% at 50% 50%)',
                       }}
                     />
                     
                     {/* Bow center knot */}
                     <div 
-                      className="w-3 h-4 rounded shadow-md relative z-10"
+                      className="w-4 h-6 rounded-lg shadow-xl relative z-10 border border-white/30"
                       style={{
                         background: `
                           linear-gradient(to bottom, 
-                            hsl(var(--accent-foreground)) 0%, 
-                            hsl(var(--accent-foreground)/0.8) 100%
+                            #2868a8 0%, 
+                            #1e5397 50%,
+                            #164080 100%
                           )
                         `,
                       }}

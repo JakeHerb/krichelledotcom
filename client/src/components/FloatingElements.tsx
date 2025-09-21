@@ -17,10 +17,10 @@ export default function FloatingElements() {
   const [elements, setElements] = useState<FloatingElement[]>([]);
 
   useEffect(() => {
-    const icons = ["flower", "flower2", "leaf"];
+    const icons = ["flower", "flower2", "leaf", "sparkles"];
     const newElements: FloatingElement[] = [];
     
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 15; i++) {
       newElements.push({
         id: i,
         x: Math.random() * 100,
@@ -61,6 +61,7 @@ export default function FloatingElements() {
           {element.icon === 'flower' && <Flower className="w-5 h-5" />}
           {element.icon === 'flower2' && <Flower2 className="w-5 h-5" />}
           {element.icon === 'leaf' && <Leaf className="w-5 h-5" />}
+          {element.icon === 'sparkles' && <Sparkles className="w-4 h-4" />}
         </motion.div>
       ))}
     </div>
