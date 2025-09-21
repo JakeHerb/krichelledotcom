@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronDown, Sparkles, Heart, Flower2 } from "lucide-react";
+import { ChevronDown, Sparkles } from "lucide-react";
 import { useMemo } from "react";
 import heroImage from "@assets/generated_images/Schweitzer_mountain_landscape_1511a02e.png";
 
@@ -30,8 +30,8 @@ export default function Hero() {
       })),
       // Light sparkles - tiny and magical, well contained
       sparkles: Array.from({ length: sparkleCount }, (_, i) => ({
-        left: 10 + Math.random() * 80,  // Sparkles can be closer to edges but still safe
-        top: 10 + Math.random() * 80,
+        left: 15 + Math.random() * 70,  // Keep 15% margin on each side for consistency
+        top: 15 + Math.random() * 70,
         duration: 6 + Math.random() * 4,
         delay: Math.random() * 6,
       })),

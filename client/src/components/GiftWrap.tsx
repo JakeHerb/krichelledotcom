@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Sparkles } from "lucide-react";
-import elegantGiftBox from "@assets/generated_images/Elegant_gift_box_0650a573.png";
+// No longer need the PNG import - using 3D CSS gift box
 
 interface GiftWrapProps {
   onUnwrap?: () => void;
@@ -57,6 +57,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
   // Check for reduced motion preference
   const prefersReducedMotion = typeof window !== 'undefined' && 
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 
   const handleUnwrap = () => {
     if (!isUnwrapping) {
@@ -175,15 +176,169 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                   ease: "easeInOut",
                 }}
               >
-                <img 
-                  src={elegantGiftBox}
-                  alt="Elegant gift box"
-                  className="w-48 h-auto md:w-56 select-none"
-                  style={{
-                    filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.3)) drop-shadow(0 5px 15px rgba(0,0,0,0.2))',
+{/* 3D CSS Gift Box */}
+                <div 
+                  className="w-48 h-48 md:w-56 md:h-56 relative preserve-3d"
+                  style={{ 
+                    perspective: '800px',
+                    filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.3))'
                   }}
-                  data-testid="gift-box-image"
-                />
+                  data-testid="gift-box-3d"
+                >
+                  {/* Gift Box Base */}
+                  <div 
+                    className="absolute inset-0 preserve-3d transition-transform duration-1000"
+                    style={{
+                      transformStyle: 'preserve-3d',
+                      transform: isUnwrapping ? 'rotateX(-15deg) rotateY(25deg)' : 'rotateX(5deg) rotateY(-5deg)'
+                    }}
+                  >
+                    {/* Box Bottom */}
+                    <div 
+                      className="absolute w-32 h-32 md:w-40 md:h-40 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                      style={{
+                        background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%)',
+                        transform: 'translateX(-50%) translateY(-50%) translateZ(-20px)',
+                        borderRadius: '4px',
+                        border: '2px solid #1e40af'
+                      }}
+                    ></div>
+                    
+                    {/* Box Top (lid) */}
+                    <motion.div 
+                      className="absolute w-32 h-32 md:w-40 md:h-40 left-1/2 top-1/2"
+                      style={{
+                        background: 'linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%)',
+                        transformOrigin: 'center bottom',
+                        borderRadius: '4px',
+                        border: '2px solid #1e40af'
+                      }}
+                      animate={isUnwrapping ? {
+                        transform: 'translateX(-50%) translateY(-70%) translateZ(20px) rotateX(-120deg)',
+                        opacity: 0.7
+                      } : {
+                        transform: 'translateX(-50%) translateY(-50%) translateZ(20px) rotateX(0deg)',
+                        opacity: 1
+                      }}
+                      transition={{ duration: 0.8, ease: "easeInOut" }}
+                    ></motion.div>
+                    
+                    {/* Box Front Face */}
+                    <div 
+                      className="absolute w-32 h-10 md:w-40 md:h-12 left-1/2 bottom-1/2"
+                      style={{
+                        background: 'linear-gradient(180deg, #1e40af 0%, #1e3a8a 100%)',
+                        transform: 'translateX(-50%) translateY(50%) rotateX(90deg)',
+                        transformOrigin: 'center bottom',
+                        borderRadius: '0 0 4px 4px'
+                      }}
+                    ></div>
+                    
+                    {/* Box Back Face */}
+                    <div 
+                      className="absolute w-32 h-10 md:w-40 md:h-12 left-1/2 top-1/2"
+                      style={{
+                        background: 'linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%)',
+                        transform: 'translateX(-50%) translateY(-50%) translateZ(-40px) rotateX(90deg)',
+                        transformOrigin: 'center bottom',
+                        borderRadius: '0 0 4px 4px'
+                      }}
+                    ></div>
+                    
+                    {/* Box Left Face */}
+                    <div 
+                      className="absolute w-10 h-32 md:w-12 md:h-40 left-1/2 top-1/2"
+                      style={{
+                        background: 'linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%)',
+                        transform: 'translateX(-170%) translateY(-50%) translateZ(-10px) rotateY(90deg)',
+                        transformOrigin: 'right center',
+                        borderRadius: '4px 0 0 4px'
+                      }}
+                    ></div>
+                    
+                    {/* Box Right Face */}
+                    <div 
+                      className="absolute w-10 h-32 md:w-12 md:h-40 right-1/2 top-1/2"
+                      style={{
+                        background: 'linear-gradient(90deg, #1e40af 0%, #1e3a8a 100%)',
+                        transform: 'translateX(170%) translateY(-50%) translateZ(-10px) rotateY(-90deg)',
+                        transformOrigin: 'left center',
+                        borderRadius: '0 4px 4px 0'
+                      }}
+                    ></div>
+                    
+                    {/* Golden Ribbon - Horizontal */}
+                    <div 
+                      className="absolute w-36 h-4 md:w-44 md:h-5 left-1/2 top-1/2"
+                      style={{
+                        background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #fbbf24 100%)',
+                        transform: 'translateX(-50%) translateY(-50%) translateZ(25px)',
+                        borderRadius: '2px',
+                        boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.3), 0 2px 4px rgba(0,0,0,0.2)'
+                      }}
+                    ></div>
+                    
+                    {/* Golden Ribbon - Vertical */}
+                    <div 
+                      className="absolute w-4 h-36 md:w-5 md:h-44 left-1/2 top-1/2"
+                      style={{
+                        background: 'linear-gradient(45deg, #ffd700 0%, #ffed4e 50%, #fbbf24 100%)',
+                        transform: 'translateX(-50%) translateY(-50%) translateZ(26px)',
+                        borderRadius: '2px',
+                        boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.3), 0 2px 4px rgba(0,0,0,0.2)'
+                      }}
+                    ></div>
+                    
+                    {/* Golden Bow */}
+                    <motion.div 
+                      className="absolute left-1/2 top-1/2 w-8 h-6 md:w-10 md:h-8"
+                      style={{
+                        transform: 'translateX(-50%) translateY(-50%) translateZ(30px)',
+                      }}
+                      animate={isUnwrapping ? {
+                        scale: [1, 1.2, 0],
+                        rotate: [0, 180, 360],
+                        opacity: [1, 0.8, 0]
+                      } : {
+                        scale: 1,
+                        rotate: 0,
+                        opacity: 1
+                      }}
+                      transition={{ duration: 0.6, ease: "easeOut" }}
+                    >
+                      {/* Bow left loop */}
+                      <div 
+                        className="absolute left-0 top-1/2 w-3 h-4 md:w-4 md:h-5"
+                        style={{
+                          background: 'linear-gradient(135deg, #ffd700 0%, #fbbf24 100%)',
+                          borderRadius: '50% 20% 50% 20%',
+                          transform: 'translateY(-50%) rotate(-20deg)',
+                          boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.4)'
+                        }}
+                      ></div>
+                      {/* Bow right loop */}
+                      <div 
+                        className="absolute right-0 top-1/2 w-3 h-4 md:w-4 md:h-5"
+                        style={{
+                          background: 'linear-gradient(135deg, #ffd700 0%, #fbbf24 100%)',
+                          borderRadius: '20% 50% 20% 50%',
+                          transform: 'translateY(-50%) rotate(20deg)',
+                          boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.4)'
+                        }}
+                      ></div>
+                      {/* Bow center knot */}
+                      <div 
+                        className="absolute left-1/2 top-1/2 w-2 h-3 md:w-3 md:h-4"
+                        style={{
+                          background: 'linear-gradient(90deg, #fbbf24 0%, #ffd700 100%)',
+                          borderRadius: '20%',
+                          transform: 'translateX(-50%) translateY(-50%)',
+                          boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.5)'
+                        }}
+                      ></div>
+                    </motion.div>
+                  </div>
+                </div>
               </motion.div>
 
               {/* Title */}
