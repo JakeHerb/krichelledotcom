@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Sparkles } from "lucide-react";
 import elegantGiftBox from "@assets/generated_images/Elegant_gift_box_0650a573.png";
@@ -12,6 +12,49 @@ interface GiftWrapProps {
 export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
   const [isUnwrapping, setIsUnwrapping] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
+
+  // Generate stable configurations for all animated elements
+  const animationConfigs = useMemo(() => {
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const confettiCount = isMobile ? 40 : 60;
+    const heartCount = isMobile ? 6 : 12;
+    const sparkleCount = isMobile ? 10 : 20;
+    
+    return {
+      confetti: Array.from({ length: confettiCount }, (_, i) => {
+        const confettiTypes = ['heart', 'petal', 'sparkle', 'tiny-heart'];
+        const type = confettiTypes[i % 4];
+        const colors = ['#ffffff', '#ff1744', '#ffcdd2', '#fff3e0', '#fce4ec'];
+        const color = colors[i % colors.length];
+        
+        return {
+          type,
+          color,
+          x: (Math.random() - 0.5) * (isMobile ? 600 : 1000),
+          y: (Math.random() - 0.5) * (isMobile ? 600 : 1000),
+          rotate: Math.random() * 1080,
+          duration: 2 + Math.random() * 1,
+          delay: Math.random() * 0.8,
+        };
+      }),
+      hearts: Array.from({ length: heartCount }, (_, i) => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        duration: 3 + Math.random() * 2,
+        delay: Math.random() * 2,
+      })),
+      sparkles: Array.from({ length: sparkleCount }, (_, i) => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        duration: 2 + Math.random(),
+        delay: Math.random() * 3,
+      })),
+    };
+  }, []);
+
+  // Check for reduced motion preference
+  const prefersReducedMotion = typeof window !== 'undefined' && 
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const handleUnwrap = () => {
     if (!isUnwrapping) {
@@ -31,7 +74,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
           onClick={handleUnwrap}
           data-testid="gift-wrap"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.1 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
         >
           {/* Romantic gradient background */}
@@ -52,14 +95,14 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
             }}
           />
 
-          {/* Floating hearts */}
-          {[...Array(12)].map((_, i) => (
+          {/* Floating hearts - only if motion is not reduced */}
+          {!prefersReducedMotion && animationConfigs.hearts.map((config, i) => (
             <motion.div
               key={i}
-              className="absolute text-primary/20"
+              className="absolute text-primary/20 will-change-transform"
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                left: `${config.left}%`,
+                top: `${config.top}%`,
               }}
               animate={{
                 y: [0, -20, 0],
@@ -67,24 +110,24 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 scale: [0.8, 1.2, 0.8],
               }}
               transition={{
-                duration: 3 + Math.random() * 2,
+                duration: config.duration,
                 repeat: Infinity,
-                delay: Math.random() * 2,
+                delay: config.delay,
                 ease: "easeInOut",
               }}
             >
-              <Heart className="w-4 h-4 fill-current" />
+              <Heart className="w-3 h-3 md:w-4 md:h-4 fill-current" />
             </motion.div>
           ))}
 
-          {/* Sparkles */}
-          {[...Array(20)].map((_, i) => (
+          {/* Sparkles - only if motion is not reduced */}
+          {!prefersReducedMotion && animationConfigs.sparkles.map((config, i) => (
             <motion.div
               key={`sparkle-${i}`}
-              className="absolute text-accent/40"
+              className="absolute text-accent/40 will-change-transform"
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                left: `${config.left}%`,
+                top: `${config.top}%`,
               }}
               animate={{
                 opacity: [0, 1, 0],
@@ -92,13 +135,13 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 rotate: [0, 180],
               }}
               transition={{
-                duration: 2 + Math.random(),
+                duration: config.duration,
                 repeat: Infinity,
-                delay: Math.random() * 3,
+                delay: config.delay,
                 ease: "easeInOut",
               }}
             >
-              <Sparkles className="w-3 h-3" />
+              <Sparkles className="w-2 h-2 md:w-3 md:h-3" />
             </motion.div>
           ))}
 
@@ -106,23 +149,25 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
           <div className="absolute inset-0 flex items-center justify-center">
             <motion.div
               className="text-center space-y-8"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+              initial={prefersReducedMotion ? { opacity: 0 } : { scale: 0.8, opacity: 0 }}
+              animate={prefersReducedMotion ? { opacity: 1 } : { scale: 1, opacity: 1 }}
+              transition={{ duration: prefersReducedMotion ? 0.5 : 1, delay: 0.5, ease: "easeOut" }}
             >
               {/* Elegant gift box */}
               <motion.div
                 className="relative mx-auto flex items-center justify-center"
-                animate={isUnwrapping ? {
+                animate={isUnwrapping ? (prefersReducedMotion ? {
+                  opacity: [1, 0],
+                } : {
                   scale: [1, 1.1, 0],
                   rotate: [0, 5, -5, 360],
-                } : {
+                }) : prefersReducedMotion ? {} : {
                   y: [-5, 5, -5],
                 }}
                 transition={isUnwrapping ? {
-                  duration: 1.5,
+                  duration: prefersReducedMotion ? 1 : 1.5,
                   ease: "easeInOut",
-                } : {
+                } : prefersReducedMotion ? {} : {
                   duration: 3,
                   repeat: Infinity,
                   ease: "easeInOut",
@@ -142,20 +187,20 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
               {/* Title */}
               <motion.div
                 className="space-y-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 1 }}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
+                animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0.5 : 0.8, delay: 1 }}
               >
                 <motion.h1 
                   className="text-4xl md:text-6xl font-serif font-bold text-foreground leading-tight"
-                  animate={!isUnwrapping ? {
+                  animate={!isUnwrapping && !prefersReducedMotion ? {
                     textShadow: [
                       '0 0 0px rgba(0,0,0,0)',
                       '0 0 10px rgba(255,192,203,0.3)',
                       '0 0 0px rgba(0,0,0,0)',
                     ]
                   } : {}}
-                  transition={{
+                  transition={prefersReducedMotion ? {} : {
                     duration: 2,
                     repeat: Infinity,
                     ease: "easeInOut"
@@ -166,14 +211,15 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 
                 <motion.p 
                   className="text-xl md:text-2xl text-muted-foreground font-light tracking-wide"
-                  animate={{
+                  animate={prefersReducedMotion ? {} : {
                     opacity: [0.7, 1, 0.7],
                   }}
-                  transition={{
+                  transition={prefersReducedMotion ? {} : {
                     duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
+                  style={prefersReducedMotion ? { opacity: 0.85 } : {}}
                 >
                   A Love Letter • 12 Years Strong
                 </motion.p>
@@ -188,7 +234,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
               >
                 <motion.div
                   className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-primary/10 border border-primary/20"
-                  animate={{
+                  animate={prefersReducedMotion ? {} : {
                     scale: [1, 1.05, 1],
                     borderColor: [
                       'hsl(var(--primary)/0.2)',
@@ -196,11 +242,14 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                       'hsl(var(--primary)/0.2)',
                     ]
                   }}
-                  transition={{
+                  transition={prefersReducedMotion ? {} : {
                     duration: 2,
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
+                  style={prefersReducedMotion ? {
+                    borderColor: 'hsl(var(--primary)/0.3)'
+                  } : {}}
                 >
                   <Heart className="w-5 h-5 text-primary fill-current" />
                   <span className="text-primary font-medium">Click anywhere to unwrap</span>
@@ -219,113 +268,106 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               >
-                {/* Beautiful shaped confetti burst */}
-                {[...Array(60)].map((_, i) => {
-                  const confettiTypes = ['heart', 'petal', 'sparkle', 'tiny-heart'];
-                  const type = confettiTypes[i % 4];
-                  const colors = ['#ffffff', '#ff1744', '#ffcdd2', '#fff3e0', '#fce4ec'];
-                  const color = colors[i % colors.length];
-                  
-                  return (
-                    <motion.div
-                      key={`confetti-${i}`}
-                      className="absolute"
-                      style={{
-                        left: '50%',
-                        top: '50%',
-                      }}
-                      animate={{
-                        x: (Math.random() - 0.5) * 1000,
-                        y: (Math.random() - 0.5) * 1000,
-                        rotate: Math.random() * 1080,
-                        opacity: [1, 1, 0.8, 0],
-                        scale: [0.8, 1.2, 1, 0.6],
-                      }}
-                      transition={{
-                        duration: 2 + Math.random() * 1,
-                        ease: "easeOut",
-                        delay: Math.random() * 0.8,
-                      }}
-                    >
-                      {type === 'heart' && (
+                {/* Beautiful shaped confetti burst - only if motion is not reduced */}
+                {!prefersReducedMotion && animationConfigs.confetti.map((config, i) => (
+                  <motion.div
+                    key={`confetti-${i}`}
+                    className="absolute will-change-transform"
+                    style={{
+                      left: '50%',
+                      top: '50%',
+                    }}
+                    animate={{
+                      x: config.x,
+                      y: config.y,
+                      rotate: config.rotate,
+                      opacity: [1, 1, 0.8, 0],
+                      scale: [0.8, 1.2, 1, 0.6],
+                    }}
+                    transition={{
+                      duration: config.duration,
+                      ease: "easeOut",
+                      delay: config.delay,
+                    }}
+                  >
+                    {config.type === 'heart' && (
+                      <div 
+                        className="w-3 h-3 md:w-4 md:h-4 relative"
+                        style={{ 
+                          filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
+                        }}
+                      >
                         <div 
-                          className="w-4 h-4 relative"
-                          style={{ 
-                            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
-                          }}
-                        >
-                          <div 
-                            className="w-3 h-3 absolute"
-                            style={{
-                              backgroundColor: color,
-                              transform: 'rotate(-45deg)',
-                              borderRadius: '0 0 0 2px'
-                            }}
-                          />
-                          <div 
-                            className="w-2 h-2 rounded-full absolute -top-1 left-0"
-                            style={{ backgroundColor: color }}
-                          />
-                          <div 
-                            className="w-2 h-2 rounded-full absolute top-0 left-1"
-                            style={{ backgroundColor: color }}
-                          />
-                        </div>
-                      )}
-                      {type === 'petal' && (
-                        <div 
-                          className="w-3 h-6 relative"
-                          style={{ 
-                            backgroundColor: color,
-                            borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
-                            filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.1))'
+                          className="w-2 h-2 md:w-3 md:h-3 absolute"
+                          style={{
+                            backgroundColor: config.color,
+                            transform: 'rotate(-45deg)',
+                            borderRadius: '0 0 0 2px'
                           }}
                         />
-                      )}
-                      {type === 'sparkle' && (
-                        <div className="relative w-4 h-4">
-                          <div 
-                            className="absolute inset-0"
-                            style={{
-                              background: `linear-gradient(45deg, transparent 30%, ${color} 50%, transparent 70%)`
-                            }}
-                          />
-                          <div 
-                            className="absolute inset-0"
-                            style={{
-                              background: `linear-gradient(-45deg, transparent 30%, ${color} 50%, transparent 70%)`
-                            }}
-                          />
-                        </div>
-                      )}
-                      {type === 'tiny-heart' && (
                         <div 
-                          className="w-2 h-2 relative"
-                          style={{ 
-                            filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.1))'
+                          className="w-1 h-1 md:w-2 md:h-2 rounded-full absolute -top-0.5 md:-top-1 left-0"
+                          style={{ backgroundColor: config.color }}
+                        />
+                        <div 
+                          className="w-1 h-1 md:w-2 md:h-2 rounded-full absolute top-0 left-0.5 md:left-1"
+                          style={{ backgroundColor: config.color }}
+                        />
+                      </div>
+                    )}
+                    {config.type === 'petal' && (
+                      <div 
+                        className="w-2 h-4 md:w-3 md:h-6 relative"
+                        style={{ 
+                          backgroundColor: config.color,
+                          borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
+                          filter: 'drop-shadow(0 1px 3px rgba(0,0,0,0.1))'
+                        }}
+                      />
+                    )}
+                    {config.type === 'sparkle' && (
+                      <div className="relative w-3 h-3 md:w-4 md:h-4">
+                        <div 
+                          className="absolute inset-0"
+                          style={{
+                            background: `linear-gradient(45deg, transparent 30%, ${config.color} 50%, transparent 70%)`
                           }}
-                        >
-                          <div 
-                            className="w-2 h-2 absolute"
-                            style={{
-                              backgroundColor: color,
-                              transform: 'rotate(-45deg)',
-                              borderRadius: '0 0 0 1px'
-                            }}
-                          />
-                          <div 
-                            className="w-1 h-1 rounded-full absolute -top-0.5 left-0"
-                            style={{ backgroundColor: color }}
-                          />
-                          <div 
-                            className="w-1 h-1 rounded-full absolute top-0 left-0.5"
-                            style={{ backgroundColor: color }}
-                          />
-                        </div>
-                      )}
-                    </motion.div>
-                  );
-                })}
+                        />
+                        <div 
+                          className="absolute inset-0"
+                          style={{
+                            background: `linear-gradient(-45deg, transparent 30%, ${config.color} 50%, transparent 70%)`
+                          }}
+                        />
+                      </div>
+                    )}
+                    {config.type === 'tiny-heart' && (
+                      <div 
+                        className="w-1 h-1 md:w-2 md:h-2 relative"
+                        style={{ 
+                          filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.1))'
+                        }}
+                      >
+                        <div 
+                          className="w-1 h-1 md:w-2 md:h-2 absolute"
+                          style={{
+                            backgroundColor: config.color,
+                            transform: 'rotate(-45deg)',
+                            borderRadius: '0 0 0 1px'
+                          }}
+                        />
+                        <div 
+                          className="w-0.5 h-0.5 md:w-1 md:h-1 rounded-full absolute -top-0.25 md:-top-0.5 left-0"
+                          style={{ backgroundColor: config.color }}
+                        />
+                        <div 
+                          className="w-0.5 h-0.5 md:w-1 md:h-1 rounded-full absolute top-0 left-0.25 md:left-0.5"
+                          style={{ backgroundColor: config.color }}
+                        />
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
               </motion.div>
             )}
           </AnimatePresence>
