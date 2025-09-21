@@ -15,12 +15,12 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
 
   // Generate stable configurations for all animated elements
   const animationConfigs = useMemo(() => {
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const confettiCount = isMobile ? 40 : 60;
-    const heartCount = isMobile ? 6 : 12;
-    const sparkleCount = isMobile ? 10 : 20;
+    // Use larger counts and rely on CSS responsive classes to show/hide extras
+    const confettiCount = 60;
+    const heartCount = 12;
+    const sparkleCount = 20;
     
-    return {
+    const configs = {
       confetti: Array.from({ length: confettiCount }, (_, i) => {
         const confettiTypes = ['heart', 'petal', 'sparkle', 'tiny-heart'];
         const type = confettiTypes[i % 4];
@@ -30,8 +30,8 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
         return {
           type,
           color,
-          x: (Math.random() - 0.5) * (isMobile ? 600 : 1000),
-          y: (Math.random() - 0.5) * (isMobile ? 600 : 1000),
+          x: (Math.random() - 0.5) * 1000,
+          y: (Math.random() - 0.5) * 1000,
           rotate: Math.random() * 1080,
           duration: 2 + Math.random() * 1,
           delay: Math.random() * 0.8,
@@ -50,6 +50,8 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
         delay: Math.random() * 3,
       })),
     };
+    
+    return configs;
   }, []);
 
   // Check for reduced motion preference
@@ -99,7 +101,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
           {!prefersReducedMotion && animationConfigs.hearts.map((config, i) => (
             <motion.div
               key={i}
-              className="absolute text-primary/20 will-change-transform"
+              className={`absolute text-primary/20 will-change-transform ${i >= 6 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
@@ -124,7 +126,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
           {!prefersReducedMotion && animationConfigs.sparkles.map((config, i) => (
             <motion.div
               key={`sparkle-${i}`}
-              className="absolute text-accent/40 will-change-transform"
+              className={`absolute text-accent/40 will-change-transform ${i >= 10 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
@@ -272,7 +274,7 @@ export default function GiftWrap({ onUnwrap }: GiftWrapProps) {
                 {!prefersReducedMotion && animationConfigs.confetti.map((config, i) => (
                   <motion.div
                     key={`confetti-${i}`}
-                    className="absolute will-change-transform"
+                    className={`absolute will-change-transform ${i >= 40 ? 'hidden md:block' : ''}`}
                     style={{
                       left: '50%',
                       top: '50%',

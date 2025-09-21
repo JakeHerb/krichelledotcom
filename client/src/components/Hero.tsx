@@ -8,12 +8,12 @@ import heroImage from "@assets/generated_images/Schweitzer_mountain_landscape_15
 export default function Hero() {
   // Generate stable particle configurations
   const particleConfigs = useMemo(() => {
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const heartCount = isMobile ? 4 : 8;
-    const petalCount = isMobile ? 6 : 12; 
-    const sparkleCount = isMobile ? 8 : 15;
+    // Use larger counts and rely on CSS responsive classes to show/hide extras
+    const heartCount = 8;
+    const petalCount = 12; 
+    const sparkleCount = 15;
     
-    return {
+    const configs = {
       hearts: Array.from({ length: heartCount }, (_, i) => ({
         left: 10 + Math.random() * 80,
         top: 20 + Math.random() * 60,
@@ -33,6 +33,8 @@ export default function Hero() {
         delay: Math.random() * 6,
       })),
     };
+    
+    return configs;
   }, []);
 
   // Check for reduced motion preference
@@ -72,7 +74,7 @@ export default function Hero() {
           {particleConfigs.hearts.map((config, i) => (
             <motion.div
               key={`hero-heart-${i}`}
-              className="absolute text-white/20 will-change-transform"
+              className={`absolute text-white/20 will-change-transform ${i >= 4 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
@@ -99,7 +101,7 @@ export default function Hero() {
           {particleConfigs.petals.map((config, i) => (
             <motion.div
               key={`hero-petal-${i}`}
-              className="absolute text-pink-200/30 will-change-transform"
+              className={`absolute text-pink-200/30 will-change-transform ${i >= 6 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
@@ -126,7 +128,7 @@ export default function Hero() {
           {particleConfigs.sparkles.map((config, i) => (
             <motion.div
               key={`hero-sparkle-${i}`}
-              className="absolute text-white/25 will-change-transform"
+              className={`absolute text-white/25 will-change-transform ${i >= 8 ? 'hidden md:block' : ''}`}
               style={{
                 left: `${config.left}%`,
                 top: `${config.top}%`,
@@ -205,7 +207,7 @@ export default function Hero() {
             />
             
             <motion.span
-              className="inline-block relative z-10"
+              className="inline-block relative z-10 hero-title-glow"
               animate={prefersReducedMotion ? {} : { 
                 textShadow: [
                   "0 0 20px #4a7c59, 0 0 30px #4a7c59, 0 0 40px #4a7c59",
@@ -218,9 +220,9 @@ export default function Hero() {
                 duration: 3,
                 ease: "easeInOut"
               }}
-              style={prefersReducedMotion ? {
+              style={{
                 textShadow: "0 0 20px #4a7c59, 0 0 30px #4a7c59, 0 0 40px #4a7c59"
-              } : {}}
+              }}
             >
               Krichelle.com
             </motion.span>

@@ -15,6 +15,11 @@ body.dark,
   --foreground: 340 15% 25% !important;
 }
 
+/* Hero title glow effect */
+.hero-title-glow {
+  text-shadow: 0 0 20px #4a7c59, 0 0 30px #4a7c59, 0 0 40px #4a7c59;
+}
+
 /* LIGHT MODE */
 :root {
   --button-outline: rgba(0,0,0, .10);
