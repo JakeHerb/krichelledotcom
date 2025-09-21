@@ -289,9 +289,9 @@ export default function Hero() {
             transition={{ duration: prefersReducedMotion ? 0.5 : 1, delay: 1.5 }}
             data-testid="hero-subtitle"
           >
-            {/* Decorative flourishes */}
+            {/* Decorative flourishes - hidden on mobile to prevent off-screen positioning */}
             <motion.span 
-              className="absolute -left-8 top-1/2 transform -translate-y-1/2 text-white/40"
+              className="absolute -left-8 top-1/2 transform -translate-y-1/2 text-white/40 hidden sm:block"
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 20 }}
               animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.5 : 1, delay: 2 }}
@@ -299,7 +299,7 @@ export default function Hero() {
               ❋
             </motion.span>
             <motion.span 
-              className="absolute -right-8 top-1/2 transform -translate-y-1/2 text-white/40"
+              className="absolute -right-8 top-1/2 transform -translate-y-1/2 text-white/40 hidden sm:block"
               initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -20 }}
               animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.5 : 1, delay: 2 }}

@@ -23,7 +23,7 @@ export default function FloatingElements() {
     for (let i = 0; i < 15; i++) {
       newElements.push({
         id: i,
-        x: Math.random() * 100,
+        x: 10 + Math.random() * 80, // Keep 10% margin on each side for mobile safety
         delay: Math.random() * 12,
         duration: 20 + Math.random() * 15,
         icon: icons[Math.floor(Math.random() * icons.length)],
@@ -48,7 +48,7 @@ export default function FloatingElements() {
           }}
           animate={{
             y: ["0vh", "110vh"],
-            x: [0, Math.sin(element.id) * 20, -Math.sin(element.id) * 15, 0],
+            x: [0, Math.sin(element.id) * 6, -Math.sin(element.id) * 4, 0], // Much smaller horizontal movement to stay on screen
             rotate: [0, 90, 180],
           }}
           transition={{
